@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fil i Clau. Arte en hilo y madera hecho a mano en Sevilla. Diseños personalizados para regalar y decorar.">
+  <title>Fil i Clau | Arte en hilo y madera</title>
+
+  <style>
+    :root {
+      --cream: #f8f5ef;
+      --dark: #292820;
+      --brown: #8b7059;
+      --muted: #777064;
+      --white: #fff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--dark);
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      min-height: 82px;
+      padding: 20px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--cream);
+    }
+
+    .logo {
+      font-size: 29px;
+      letter-spacing: 3px;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+    }
+
+    nav a:hover { color: var(--brown); }
+
+    .hero {
+      min-height: 590px;
+      padding: 75px 9%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 55px;
+      background: #eee8dd;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font: 11px Arial, sans-serif;
+      color: var(--brown);
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: clamp(43px, 5vw, 68px);
+      line-height: 1.12;
+      font-weight: normal;
+      margin-bottom: 25px;
+    }
+
+    .hero p {
+      font: 15px/1.9 Arial, sans-serif;
+      color: #615b51;
+      max-width: 430px;
+      margin-bottom: 32px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 16px 27px;
+      background: var(--dark);
+      color: white;
+      font: 11px Arial, sans-serif;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: .2s;
+    }
+
+    .button:hover { background: var(--brown); }
+
+    .hero-art {
+      min-height: 400px;
+      background: linear-gradient(145deg, #d6c6b1, #a58c70);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px;
+      position: relative;
+    }
+
+    .hero-art::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(255,255,255,.55);
+    }
+
+    .hero-art span {
+      color: white;
+      font-size: 29px;
+      letter-spacing: 4px;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    section {
+      padding: 95px 8%;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-heading h2 {
+      font-size: 38px;
+      font-weight: normal;
+      margin-bottom: 13px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font: 14px Arial, sans-serif;
+    }
+
+    .collections {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .collection {
+      min-height: 230px;
+      background: #e8dfd2;
+      display: flex;
+      align-items: end;
+      padding: 25px;
+      transition: .25s;
+    }
+
+    .collection:nth-child(2) { background: #d9d2c4; }
+    .collection:nth-child(3) { background: #e5d6c9; }
+    .collection:nth-child(4) { background: #d4c7b5; }
+
+    .collection:hover { transform: translateY(-5px); }
+
+    .collection h3 {
+      font-size: 25px;
+      font-weight: normal;
+    }
+
+    .products {
+      background: #fffdfa;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .product {
+      background: var(--cream);
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    .product-image {
+      height: 190px;
+      background: #e9e1d5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+      color: var(--brown);
+      font-size: 15px;
+    }
+
+    .product h3 {
+      font-size: 21px;
+      font-weight: normal;
+      margin-bottom: 10px;
+    }
+
+    .product p {
+      font: 12px Arial, sans-serif;
+      color: var(--muted);
+    }
+
+    .story {
+      text-align: center;
+      max-width: 750px;
+      margin: auto;
+    }
+
+    .story h2 {
+      font-size: 39px;
+      font-weight: normal;
+      margin-bottom: 25px;
+    }
+
+    .story p {
+      font: 15px/2 Arial, sans-serif;
+      color: var(--muted);
+    }
+
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 50px 8%;
+      text-align: center;
+    }
+
+    footer .logo { margin-bottom: 15px; }
+
+    footer p {
+      font: 12px Arial, sans-serif;
+      color: #d2c9bc;
+      line-height: 2;
+    }
+
+    @media (max-width: 750px) {
+      header {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 60px 7%;
+        gap: 35px;
+      }
+
+      .hero-art { min-height: 280px; }
+
+      .collections {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section { padding: 65px 7%; }
+    }
+
+    @media (max-width: 380px) {
+      .collections { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a class="logo" href="#">FIL I CLAU</a>
+
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#colecciones">Colecciones</a>
+      <a href="#productos">Productos</a>
+      <a href="#nosotros">Nosotros</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div>
+        <div class="eyebrow">Artesanía hecha con cariño · Sevilla</div>
+        <h1>Hilos que cuentan historias.</h1>
+        <p>
+          Arte en hilo y madera hecho a mano.
+          Diseños infantiles, decoración para el hogar,
+          arte tradicional y creaciones personalizadas.
+          Cada pieza es única, creada con paciencia y dedicación.
+        </p>
+        <a class="button" href="#colecciones">Descubrir colecciones</a>
+      </div>
+
+      <div class="hero-art">
+        <span>FIL<br>I CLAU<br>Hecho a mano</span>
+      </div>
+    </section>
+
+    <section id="colecciones">
+      <div class="section-heading">
+        <h2>Nuestras colecciones</h2>
+        <p>Creaciones para cada historia y cada espacio.</p>
+      </div>
+
+      <div class="collections">
+        <a class="collection" href="#productos">
+          <h3>Infantil</h3>
+        </a>
+        <a class="collection" href="#productos">
+          <h3>Hogar</h3>
+        </a>
+        <a class="collection" href="#productos">
+          <h3>Tradición</h3>
+        </a>
+        <a class="collection" href="#productos">
+          <h3>Negocios</h3>
+        </a>
+      </div>
+    </section>
+
+    <section class="products" id="productos">
+      <div class="section-heading">
+        <h2>Creaciones destacadas</h2>
+        <p>Algunas de nuestras piezas favoritas.</p>
+      </div>
+
+      <div class="product-grid">
+        <article class="product">
+          <div class="product-image">Fotografía del producto</div>
+          <h3>León flecos</h3>
+          <p>Una creación especial para los más pequeños.</p>
+        </article>
+
+        <article class="product">
+          <div class="product-image">Fotografía del producto</div>
+          <h3>Globo aerostático</h3>
+          <p>Un detalle lleno de encanto y personalidad.</p>
+        </article>
+
+        <article class="product">
+          <div class="product-image">Fotografía del producto</div>
+          <h3>Corona Home</h3>
+          <p>Decoración artesanal para tu hogar.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="nosotros">
+      <div class="story">
+        <div class="eyebrow">Nuestra esencia</div>
+        <h2>Hecho a mano. Hecho para ti.</h2>
+        <p>
+          En Fil i Clau creemos en el valor de lo artesanal.
+          Combinamos hilo, madera y creatividad para dar vida
+          a piezas únicas. Cada diseño se realiza con mimo,
+          cuidando los detalles y poniendo el corazón en cada creación.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="logo">FIL I CLAU</div>
+    <p>Arte en hilo y madera hecho a mano en Sevilla.</p>
+    <p>© 2026 Fil i Clau · Todos los derechos reservados</p>
+  </footer>
+
+</body>
+</html>
+
