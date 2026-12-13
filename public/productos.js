@@ -1,7 +1,11 @@
 // AÑADIR UN PRODUCTO: copia una línea de P y cambia los datos. Las fotos van en la carpeta img.
-const CATS={infantil:{c:'#5835A5',bg:'#EFE9F8',es:'Infantil',va:'Infantil'},hogar:{c:'#8A5A10',bg:'#FBEFD9',es:'Hogar',va:'Llar'},tradicion:{c:'#B41549',bg:'#F9E3EA',es:'Tradición',va:'Tradició'},negocios:{c:'#087F68',bg:'#DDF3EE',es:'Negocios',va:'Negocis'}};
+const CATS={infantil:{c:'#087F68',bg:'#DDF3EE',m:'#0AAA8B',i:'#fff',es:'Infantil',va:'Infantil'},hogar:{c:'#8A5A10',bg:'#FBEFD9',m:'#E39A25',i:'#3E3E3D',es:'Hogar',va:'Llar'},tradicion:{c:'#5835A5',bg:'#EFE9F8',m:'#5835A5',i:'#fff',es:'Tradición',va:'Tradició'},negocios:{c:'#B41549',bg:'#F9E3EA',m:'#B41549',i:'#fff',es:'Empresas',va:'Empreses'}};
 const SIZES=[['20x30',0],['30x40',10],['40x50',20]]; // tamaño y suplemento en €
-const COVER={infantil:'img/leon-flecos-1.jpg',hogar:'img/corona-home-1.jpg',tradicion:'img/virgen-rocio-1.jpg',negocios:'img/logo-neurofeedback-1.jpg'};
+const COVER={infantil:'img/portada-infantil.jpg',hogar:'img/corona-home-1.jpg',tradicion:'img/portada-tradicion.jpg',negocios:'img/portada-negocios.jpg'};
+// Pieza principal de cada colección (la foto grande de arriba usa COVER)
+const FEATP={infantil:'leon-flecos',hogar:'corona-home',tradicion:'virgen-rocio',negocios:'logo-personalizado'};
+// Colores de hilo para elegir en el pedido: [español, valenciano, color]
+const COLORS=[['Blanco','Blanc','#FFFFFF'],['Crema','Crema','#F1E6CF'],['Beige','Beix','#D9C3A0'],['Amarillo','Groc','#F2C94C'],['Mostaza','Mostassa','#E39A25'],['Naranja','Taronja','#E8742A'],['Rojo','Roig','#C8283B'],['Rosa','Rosa','#F0A3B8'],['Fucsia','Fúcsia','#C2227A'],['Morado','Morat','#5835A5'],['Azul','Blau','#2F6FD1'],['Azul marino','Blau marí','#1D2F5A'],['Turquesa','Turquesa','#0AAA8B'],['Verde','Verd','#4E9A4B'],['Verde oscuro','Verd fosc','#1F5A4A'],['Marrón','Marró','#7B4A26'],['Gris','Gris','#9A9A98'],['Negro','Negre','#222222'],['Dorado','Daurat','#C9A227']];
 const FEAT=['leon-flecos','globo-aerostatico','corona-home','virgen-rocio','logo-personalizado','elefante-globos'];
 const r=(p,n)=>Array.from({length:n},(_,i)=>`img/${p}-${i+1}.jpg`);
 // id, categoría, nombre ES, nombre VA, precio base, opciones (led:1 opcional +7€, ledInc:1 incluida, name:1 lleva nombre, sizes: tamaños propios), fotos
@@ -30,5 +34,5 @@ const P=[
 ['icono-rocio','tradicion','Icono Virgen del Rocío','Icona Mare de Déu del Rocío',45,{},['img/virgen-rocio-2.jpg']],
 ['esperanza-triana','tradicion','Esperanza de Triana','Esperança de Triana',45,{},r('esperanza-triana',1)],
 ['macarena','tradicion','Macarena','Macarena',45,{},r('macarena',1)],
-['logo-personalizado','negocios','Logo personalizado','Logo personalitzat',60,{sizes:[['P',0],['M',30],['G',60]]},['img/logo-neurofeedback-1.jpg','img/logo-noavision-1.jpg','img/logo-adriartico-1.jpg','img/logo-badminton-1.jpg','img/logo-comiberica-1.jpg','img/logo-dentista-1.jpg','img/logo-fisioterapia-1.jpg','img/logo-marieta-1.jpg']]
+['logo-personalizado','negocios','Logo personalizado','Logo personalitzat',60,{sizes:[['P',0],['M',30],['G',60]]},['img/logo-adriartico-1.jpg','img/logo-neurofeedback-1.jpg','img/logo-noavision-1.jpg','img/logo-badminton-1.jpg','img/logo-comiberica-1.jpg','img/logo-dentista-1.jpg','img/logo-fisioterapia-1.jpg','img/logo-marieta-1.jpg']]
 ].map(([id,cat,es,va,price,o,imgs])=>({id,cat,es,va,price,...o,imgs}));
