@@ -28,12 +28,8 @@ form label{display:block;margin:12px 0 4px;font-weight:500}input,select,textarea
 .arr{position:absolute;top:40%;left:-8px;z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:var(--tqd);color:#fff;font-size:1.5rem;cursor:pointer}.arr.r{left:auto;right:-8px}
 @media(max-width:760px){.deco::before{width:60px;height:60px}}
 
-/* hilo recto entre clavos (como el logo) */
-.hilo{position:relative;height:44px;width:min(1120px,calc(100% - 40px));margin:10px auto}.hilo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.hilo polyline{fill:none;stroke:var(--tq);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}.hilo i{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--ca);transform:translate(-50%,-50%)}
-/* esquinas con clavos en los extremos de la diagonal */
-.deco::after{content:"";position:absolute;z-index:0;pointer-events:none;width:90px;height:90px;background:radial-gradient(circle,var(--ca) 0 3.5px,transparent 4px) no-repeat,radial-gradient(circle,var(--ca) 0 3.5px,transparent 4px) no-repeat}
-.d-tl::after{top:0;left:0;background-position:calc(100% - 4px) 4px,4px calc(100% - 4px);background-size:9px 9px}.d-br::after{bottom:0;right:0;background-position:calc(100% - 4px) 4px,4px calc(100% - 4px);background-size:9px 9px}.d-tr::after{top:0;right:0;background-position:4px 4px,calc(100% - 4px) calc(100% - 4px);background-size:9px 9px}.d-bl::after{bottom:0;left:0;background-position:4px 4px,calc(100% - 4px) calc(100% - 4px);background-size:9px 9px}
-@media(max-width:760px){.deco::after{width:60px;height:60px}}
+/* hilo recto de lado a lado, con el grosor y los clavos del logo */
+.hilo{position:relative;height:12px;width:min(1120px,calc(100% - 40px));margin:34px auto}.hilo::before{content:"";position:absolute;left:6px;right:6px;top:50%;height:4px;margin-top:-2px;background:#50A990;border-radius:2px}.hilo i{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:var(--ca);transform:translateY(-50%)}.hilo i:first-child{left:0}.hilo i:last-child{right:0}
 /* pestañas de colección */
 .tabs{margin:0 0 12px}.tabs a{border:1.5px solid var(--m,var(--ca));color:var(--ca);background:none}.tabs a:hover{background:color-mix(in srgb,var(--m,var(--ca)) 14%,transparent)}.tabs a.on{background:var(--m,var(--ca));color:var(--i,#fff)}.tabs:nth-of-type(2){margin-bottom:28px}
 /* colección: foto grande + resto de tres en tres */
@@ -45,3 +41,5 @@ form label{display:block;margin:12px 0 4px;font-weight:500}input,select,textarea
 .cgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px}.ig{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:1.15rem}.cinfo{padding-top:8px}
 #foot .hecho{font:500 2.1rem/1.2 'Dancing Script',cursive;margin:0 0 10px;white-space:nowrap}
 @media(max-width:760px){.feat,.cgrid{grid-template-columns:1fr}.grid3{grid-template-columns:repeat(2,1fr)}.feat h2{font-size:1.8rem}#foot .hecho{font-size:1.7rem}}
+
+.sl.logo img{object-fit:contain;background:#fff;padding:8px}

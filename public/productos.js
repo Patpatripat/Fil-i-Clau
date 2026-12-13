@@ -5,10 +5,10 @@ const COVER={infantil:'img/portada-infantil.jpg',hogar:'img/corona-home-1.jpg',t
 // Pieza principal de cada colección (la foto grande de arriba usa COVER)
 const FEATP={infantil:'leon-flecos',hogar:'corona-home',tradicion:'virgen-rocio',negocios:'logo-personalizado'};
 // Colores de hilo para elegir en el pedido: [español, valenciano, color]
-const COLORS=[['Blanco','Blanc','#FFFFFF'],['Crema','Crema','#F1E6CF'],['Beige','Beix','#D9C3A0'],['Amarillo','Groc','#F2C94C'],['Mostaza','Mostassa','#E39A25'],['Naranja','Taronja','#E8742A'],['Rojo','Roig','#C8283B'],['Rosa','Rosa','#F0A3B8'],['Fucsia','Fúcsia','#C2227A'],['Morado','Morat','#5835A5'],['Azul','Blau','#2F6FD1'],['Azul marino','Blau marí','#1D2F5A'],['Turquesa','Turquesa','#0AAA8B'],['Verde','Verd','#4E9A4B'],['Verde oscuro','Verd fosc','#1F5A4A'],['Marrón','Marró','#7B4A26'],['Gris','Gris','#9A9A98'],['Negro','Negre','#222222'],['Dorado','Daurat','#C9A227']];
+const COLORS=[['Blanco','Blanc','#FFFFFF'],['Crema','Crema','#F1E6CF'],['Beige','Beix','#D9C3A0'],['Amarillo','Groc','#F2C94C'],['Mostaza','Mostassa','#E39A25'],['Naranja','Taronja','#E8742A'],['Terracota','Terracota','#C4623F'],['Rojo','Roig','#C8283B'],['Rojo frambuesa','Roig gerd','#B41549'],['Granate','Granat','#7A1F2E'],['Rosa','Rosa','#F0A3B8'],['Fucsia','Fúcsia','#C2227A'],['Lila','Lila','#C9A8E8'],['Lila oscuro','Lila fosc','#8E6BBF'],['Morado','Morat','#5835A5'],['Azul','Blau','#2F6FD1'],['Azul marino','Blau marí','#1D2F5A'],['Turquesa','Turquesa','#0AAA8B'],['Verde','Verd','#4E9A4B'],['Verde oscuro','Verd fosc','#1F5A4A'],['Marrón claro','Marró clar','#B08560'],['Marrón','Marró','#7B4A26'],['Gris','Gris','#9A9A98'],['Negro','Negre','#222222'],['Dorado','Daurat','#C9A227']];
 const FEAT=['leon-flecos','globo-aerostatico','corona-home','virgen-rocio','logo-personalizado','elefante-globos'];
 const r=(p,n)=>Array.from({length:n},(_,i)=>`img/${p}-${i+1}.jpg`);
-// id, categoría, nombre ES, nombre VA, precio base, opciones (led:1 opcional +7€, ledInc:1 incluida, name:1 lleva nombre, sizes: tamaños propios), fotos
+// id, categoría, nombre ES, nombre VA, precio base, opciones (led:1 opcional +9€, ledInc:1 incluida, name:1 lleva nombre, sizes: tamaños propios), fotos
 const P=[
 ['nombre-detalle','infantil','Nombre + detalle','Nom + detall',40,{name:1},r('nombre-detalle',1)],
 ['elefante-globos','infantil','Elefante con globos','Elefant amb globus',45,{name:1},r('elefante-globos',5)],
