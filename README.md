@@ -4,13 +4,16 @@ Web estática (`public/`) + un Worker de Cloudflare (`src/worker.js`) que crea e
 
 ## Qué se edita y dónde
 - **`public/catalogo.json`**: productos, precios (`price` + `add` del tamaño), tamaños, maderas, flores, tipografías, LED (`config.led`), mínimo de días y códigos postales excluidos. El servidor usa este mismo archivo para calcular lo que se cobra.
-- **Envío**: `envio.por_tamano` (clave = tamaño, p. ej. `"40x50"`, `"Ø40"`, `"50-60"`; valor en €). Si un tamaño no está, se usa `config.envioBase`. Con varios cuadros se cobra el envío más caro (provisional).
+- **Envío**: `envio.por_tamano` (clave = tamaño, p. ej. `"40x50"`, `"Ø40"`; valor en €). Hay también recogida gratuita en Sevilla.
 - `public/app.js` (textos ES/VA y lógica), `public/style.css`.
 
 ## Activar el pago con tarjeta
 1. Cuenta en https://stripe.com con pagos activados. Para probar usa la clave `sk_test_...`.
 2. Cloudflare → tu proyecto → Settings → Variables and Secrets → Secret `STRIPE_SECRET_KEY`. Vuelve a desplegar.
 Sin esa clave, al pagar sale un aviso de que el pago no está disponible (ya no hay transferencia).
+
+## FAQ
+Las preguntas están en `public/faq.json` (ES y VA). La tabla de tarifas de la FAQ está en ese mismo archivo (`tarifas`); las que se cobran de verdad están en `catalogo.json`.
 
 ## URLs reales y SEO
 La web usa direcciones como `/producto/cometa` y `/colecciones/hogar`. Los enlaces antiguos con `#` redirigen solos. `sitemap.xml` se genera solo; `robots.txt` apunta a él. Tras publicar, da de alta el sitio en Google Search Console y envía `https://www.filiclau.com/sitemap.xml`.

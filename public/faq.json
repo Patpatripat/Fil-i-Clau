@@ -1,0 +1,319 @@
+{
+ "tarifas": [
+  [
+   "15 × 30 cm",
+   "3,95 €"
+  ],
+  [
+   "20 × 20 cm",
+   "3,95 €"
+  ],
+  [
+   "30 × 30 cm",
+   "4,95 €"
+  ],
+  [
+   "30 × 40 cm",
+   "4,95 €"
+  ],
+  [
+   "40 × 40 cm",
+   "5,95 €"
+  ],
+  [
+   "40 × 50 cm",
+   "5,95 €"
+  ],
+  [
+   "60 cm",
+   "6,95 €"
+  ],
+  [
+   "90 cm",
+   "9,95 €"
+  ],
+  [
+   "120 cm",
+   "16,95 €"
+  ]
+ ],
+ "secciones": [
+  {
+   "es": "Diseños y personalización",
+   "va": "Dissenys i personalització",
+   "items": [
+    {
+     "q": {
+      "es": "¿Puedo personalizar mi cuadro?",
+      "va": "Puc personalitzar el meu quadre?"
+     },
+     "a": {
+      "es": [
+       "¡Por supuesto! En Fil i Clau queremos que cada creación sea tan especial como la persona que la recibe. Puedes elegir el tamaño, los colores de los hilos, el acabado de la madera y añadir nombres, fechas o textos personalizados. También podrás escoger la tipografía que más te guste."
+      ],
+      "va": [
+       "Per descomptat! A Fil i Clau volem que cada creació siga tan especial com la persona que la rep. Pots triar la mida, els colors dels fils, l’acabat de la fusta i afegir noms, dates o textos personalitzats. També podràs escollir la tipografia que més t’agrade."
+      ]
+     }
+    },
+    {
+     "q": {
+      "es": "¿Puedo encargar un diseño que no aparece en el catálogo?",
+      "va": "Puc encarregar un disseny que no apareix al catàleg?"
+     },
+     "a": {
+      "es": [
+       "Si tienes alguna idea en mente, ¡cuéntanosla! Trabajamos con diseños similares a los de nuestro catálogo y podemos estudiar pequeñas adaptaciones para crear algo especial. Ten en cuenta que no todos los diseños pueden reproducirse mediante la técnica del hilorama."
+      ],
+      "va": [
+       "Si tens alguna idea al cap, conta-la’ns! Treballem amb dissenys semblants als del nostre catàleg i podem estudiar xicotetes adaptacions per a crear alguna cosa especial. Tin en compte que no tots els dissenys es poden reproduir mitjançant la tècnica del hilorama."
+      ]
+     }
+    },
+    {
+     "q": {
+      "es": "¿Puedo elegir el tamaño de mi cuadro?",
+      "va": "Puc triar la mida del meu quadre?"
+     },
+     "a": {
+      "es": [
+       "¡Claro! Disponemos de diferentes tamaños y formatos. Si necesitas unas medidas concretas, puedes consultarnos y valoraremos las posibilidades."
+      ],
+      "va": [
+       "Clar! Disposem de diferents mides i formats. Si necessites unes mesures concretes, pots consultar-nos i valorarem les possibilitats."
+      ]
+     }
+    },
+    {
+     "q": {
+      "es": "¿Puedo ver el diseño antes de que empecéis a elaborarlo?",
+      "va": "Puc veure el disseny abans que comenceu a elaborar-lo?"
+     },
+     "a": {
+      "es": [
+       "En los encargos personalizados desde cero, te enviaremos una propuesta del diseño para que puedas visualizar cómo quedará antes de comenzar su elaboración."
+      ],
+      "va": [
+       "En els encàrrecs personalitzats des de zero, t’enviarem una proposta del disseny perquè pugues visualitzar com quedarà abans de començar-ne l’elaboració."
+      ]
+     }
+    },
+    {
+     "q": {
+      "es": "¿Todos los cuadros son iguales?",
+      "va": "Tots els quadres són iguals?"
+     },
+     "a": {
+      "es": [
+       "No, ¡y eso es parte de su encanto! Cada pieza está elaborada artesanalmente, por lo que pueden existir pequeñas diferencias que hacen que cada creación sea única."
+      ],
+      "va": [
+       "No, i això és part del seu encant! Cada peça està elaborada artesanalment, per la qual cosa poden existir xicotetes diferències que fan que cada creació siga única."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "es": "Pedidos y precios",
+   "va": "Comandes i preus",
+   "items": [
+    {
+     "q": {
+      "es": "¿Cómo puedo realizar un pedido?",
+      "va": "Com puc fer una comanda?"
+     },
+     "a": {
+      "es": [
+       "Puedes realizar tu pedido directamente desde nuestra web, seleccionando el diseño y las opciones de personalización que prefieras. Si tienes alguna duda o quieres consultar una idea especial, puedes escribirnos a través del formulario de contacto."
+      ],
+      "va": [
+       "Pots fer la teua comanda directament des de la nostra web, seleccionant el disseny i les opcions de personalització que prefereixes. Si tens algun dubte o vols consultar una idea especial, pots escriure’ns a través del formulari de contacte."
+      ]
+     }
+    },
+    {
+     "q": {
+      "es": "¿Cómo se calcula el precio de un cuadro?",
+      "va": "Com es calcula el preu d’un quadre?"
+     },
+     "a": {
+      "es": [
+       "El precio depende principalmente del tamaño y la complejidad del diseño. Los modelos del catálogo tienen sus precios establecidos, mientras que los encargos especiales se presupuestan de forma individual."
+      ],
+      "va": [
+       "El preu depén principalment de la mida i la complexitat del disseny. Els models del catàleg tenen els seus preus establits, mentre que els encàrrecs especials es pressuposten de forma individual."
+      ]
+     }
+    },
+    {
+     "q": {
+      "es": "¿Cómo puedo pagar mi pedido?",
+      "va": "Com puc pagar la meua comanda?"
+     },
+     "a": {
+      "es": [
+       "Aceptamos pagos mediante tarjeta bancaria a través de nuestra web o Bizum. El importe completo se abona al confirmar el pedido."
+      ],
+      "va": [
+       "Acceptem pagaments mitjançant targeta bancària a través de la nostra web o Bizum. L’import complet s’abona en confirmar la comanda."
+      ]
+     }
+    },
+    {
+     "q": {
+      "es": "¿Puedo modificar o cancelar mi pedido?",
+      "va": "Puc modificar o cancel·lar la meua comanda?"
+     },
+     "a": {
+      "es": [
+       "Cada creación de Fil i Clau se elabora especialmente para ti. Por eso, puedes solicitar modificaciones o cancelar tu pedido durante las primeras 48 horas desde la confirmación del pago.",
+       "Una vez transcurrido ese plazo, no podremos aceptar cancelaciones de productos personalizados, ya que habremos comenzado su elaboración.",
+       "Esta política no afecta a tus derechos legales en caso de que el producto presente algún defecto o incidencia."
+      ],
+      "va": [
+       "Cada creació de Fil i Clau s’elabora especialment per a tu. Per això, pots sol·licitar modificacions o cancel·lar la comanda durant les primeres 48 hores des de la confirmació del pagament.",
+       "Una vegada transcorregut eixe termini, no podrem acceptar cancel·lacions de productes personalitzats, ja que haurem començat l’elaboració.",
+       "Esta política no afecta els teus drets legals en cas que el producte presente algun defecte o incidència."
+      ]
+     }
+    },
+    {
+     "q": {
+      "es": "¿Cuánto tiempo tarda en estar listo mi pedido?",
+      "va": "Quant de temps tarda a estar llista la meua comanda?"
+     },
+     "a": {
+      "es": [
+       "El plazo habitual de elaboración es de aproximadamente 15 días laborables. Recuerda que cada creación se realiza a mano y necesita su tiempo. A este plazo habrá que añadir el tiempo de transporte si has elegido envío a domicilio."
+      ],
+      "va": [
+       "El termini habitual d’elaboració és d’aproximadament 15 dies laborables. Recorda que cada creació es fa a mà i necessita el seu temps. A este termini caldrà afegir-hi el temps de transport si has triat enviament a domicili."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "es": "Envíos y entregas",
+   "va": "Enviaments i lliuraments",
+   "items": [
+    {
+     "q": {
+      "es": "¿Realizáis envíos a toda España?",
+      "va": "Feu enviaments a tota Espanya?"
+     },
+     "a": {
+      "es": [
+       "Actualmente realizamos envíos a toda España peninsular. Preparamos cada pedido cuidadosamente para que llegue en las mejores condiciones."
+      ],
+      "va": [
+       "Actualment fem enviaments a tota l’Espanya peninsular. Preparem cada comanda amb cura perquè arribe en les millors condicions."
+      ]
+     }
+    },
+    {
+     "q": {
+      "es": "¿Cuánto cuestan los gastos de envío?",
+      "va": "Quant costen les despeses d’enviament?"
+     },
+     "a": {
+      "es": [
+       "Los gastos de envío comienzan desde 3,95 € y varían según el tamaño del cuadro."
+      ],
+      "va": [
+       "Les despeses d’enviament comencen des de 3,95 € i varien segons la mida del quadre."
+      ]
+     },
+     "tabla": 1
+    },
+    {
+     "q": {
+      "es": "¿Puedo recoger mi pedido personalmente?",
+      "va": "Puc arreplegar la meua comanda personalment?"
+     },
+     "a": {
+      "es": [
+       "¡Sí! Si estás en Sevilla, puedes elegir la opción de recogida gratuita al realizar tu pedido. Nos pondremos en contacto contigo para acordar la entrega."
+      ],
+      "va": [
+       "Sí! Si estàs a Sevilla, pots triar l’opció d’arreplega gratuïta en fer la comanda. Ens posarem en contacte amb tu per a acordar el lliurament."
+      ]
+     }
+    },
+    {
+     "q": {
+      "es": "¿Qué ocurre si mi cuadro llega dañado?",
+      "va": "Què passa si el meu quadre arriba danyat?"
+     },
+     "a": {
+      "es": [
+       "Aunque preparamos cada envío con mucho cuidado, sabemos que pueden surgir imprevistos durante el transporte. Si tu cuadro llega dañado, ponte en contacto con nosotros lo antes posible y envíanos algunas fotografías del producto y del embalaje para que podamos valorar lo ocurrido y ofrecerte una solución."
+      ],
+      "va": [
+       "Encara que preparem cada enviament amb molta cura, sabem que poden sorgir imprevistos durant el transport. Si el teu quadre arriba danyat, posa’t en contacte amb nosaltres com més aviat millor i envia’ns algunes fotografies del producte i de l’embalatge perquè puguem valorar el que ha passat i oferir-te una solució."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "es": "Materiales y cuidados",
+   "va": "Materials i cures",
+   "items": [
+    {
+     "q": {
+      "es": "¿Qué materiales utilizáis?",
+      "va": "Quins materials utilitzeu?"
+     },
+     "a": {
+      "es": [
+       "Nuestras creaciones se elaboran artesanalmente sobre madera de pino, combinando clavos e hilos de diferentes colores. Puedes elegir entre tres acabados de madera: natural, roble claro o nogal."
+      ],
+      "va": [
+       "Les nostres creacions s’elaboren artesanalment sobre fusta de pi, combinant claus i fils de diferents colors. Pots triar entre tres acabats de fusta: natural, roure clar o noguera."
+      ]
+     }
+    },
+    {
+     "q": {
+      "es": "¿Los cuadros incluyen un sistema para colgarlos?",
+      "va": "Els quadres inclouen un sistema per a penjar-los?"
+     },
+     "a": {
+      "es": [
+       "¡Sí! Todos nuestros cuadros incluyen un sistema de sujeción para que puedas colocarlos fácilmente en tu rincón favorito."
+      ],
+      "va": [
+       "Sí! Tots els nostres quadres inclouen un sistema de subjecció perquè pugues col·locar-los fàcilment al teu racó preferit."
+      ]
+     }
+    },
+    {
+     "q": {
+      "es": "¿Cómo debo cuidar mi cuadro de hilorama?",
+      "va": "Com he de cuidar el meu quadre de hilorama?"
+     },
+     "a": {
+      "es": [
+       "Para mantener tu creación en buen estado durante mucho tiempo, te recomendamos seguir estos sencillos consejos:",
+       "**Limpieza:** retira el polvo con una brocha o pincel de cerdas suaves, siempre con delicadeza para no enganchar los hilos.",
+       "**Humedad:** evita mojar el cuadro o utilizar productos de limpieza directamente sobre los hilos y la madera.",
+       "**Exposición solar:** procura colocarlo en un lugar protegido de la luz solar directa para conservar la intensidad de sus colores.",
+       "**Manipulación:** evita tirar de los hilos o mover los clavos para mantener el diseño intacto.",
+       "Con estos pequeños cuidados, ayudarás a conservar tu hilorama en buen estado durante mucho tiempo."
+      ],
+      "va": [
+       "Per a mantindre la teua creació en bon estat durant molt de temps, et recomanem seguir estos senzills consells:",
+       "**Neteja:** lleva la pols amb una brotxa o pinzell de truges suaus, sempre amb delicadesa per a no enganxar els fils.",
+       "**Humitat:** evita mullar el quadre o utilitzar productes de neteja directament sobre els fils i la fusta.",
+       "**Exposició solar:** procura col·locar-lo en un lloc protegit de la llum solar directa per a conservar la intensitat dels seus colors.",
+       "**Manipulació:** evita estirar dels fils o moure els claus per a mantindre el disseny intacte.",
+       "Amb estes xicotetes cures, ajudaràs a conservar el teu hilorama en bon estat durant molt de temps."
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -4,6 +4,7 @@
 //  - páginas (/producto/..., /colecciones/...) → sirve index.html con título, descripción y datos estructurados para Google
 // El resto de archivos (fotos, css, js) los sirve Cloudflare como estáticos.
 import CAT from '../public/catalogo.json';
+import FAQ from '../public/faq.json';
 
 const json=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{'content-type':'application/json'}});
 const X=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -27,10 +28,11 @@ async function checkout(req,env,u){
   let b;try{b=await req.json()}catch(e){return json({error:'bad_request'},400)}
   const items=Array.isArray(b.items)?b.items.slice(0,10):[];
   if(!items.length)return json({error:'empty'},400);
-  if(!zoneOk(String(b.cp||'')))return json({error:'zona'},400);
+  const pick=b.envio==='recogida';
+  if(!pick&&!zoneOk(String(b.cp||'')))return json({error:'zona'},400);
   const priced=items.map(priceItem);
   if(priced.some(x=>!x))return json({error:'item'},400);
-  const ship=Math.max(...priced.map(x=>x.ship)),no=String(b.pedido||'').slice(0,20);
+  const ship=pick?0:Math.max(...priced.map(x=>x.ship)),no=String(b.pedido||'').slice(0,20);
   const total=priced.reduce((a,x)=>a+x.cents,0)+Math.round(ship*100);
   if(total<CAT.config.minPedido*100)return json({error:'amount'},400);
   const det=Array.isArray(b.detalles)?b.detalles:[];
@@ -46,7 +48,7 @@ async function checkout(req,env,u){
     if(desc)p.set(`line_items[${i}][price_data][product_data][description]`,desc.slice(0,450));
   };
   priced.forEach((x,i)=>line(i,`Fil i Clau · ${x.p.es} · ${slabel(x.s)}`,String(det[i]||'').replace(/^[^·]*· /,''),x.cents));
-  line(priced.length,'Envío (España peninsular)','',Math.round(ship*100));
+  if(!pick)line(priced.length,'Envío (España peninsular)','',Math.round(ship*100));
   p.set('metadata[pedido]',no);
   p.set('payment_intent_data[metadata][pedido]',no);
   p.set('payment_intent_data[description]',`Pedido ${no} · ${priced.length} cuadro(s)`);
@@ -72,8 +74,9 @@ function meta(path,origin){
     title=`${CAT.colecciones[seg[1]].es} · cuadros de hilorama | Fil i Clau`;desc=COLDESC[seg[1]];img=origin+CAT.portadas[seg[1]];
   }else if(seg[0]==='colecciones')title='Colecciones · cuadros de hilorama | Fil i Clau';
   else if(seg[0]==='contacto')title='Contacto | Fil i Clau';
+  else if(seg[0]==='faq'){title='Preguntas frecuentes sobre cuadros de hilorama | Fil i Clau';desc='Personalización, pedidos, pagos, envíos y cuidados de tus cuadros de hilorama (string art) de Fil i Clau.';ld={'@context':'https://schema.org','@type':'FAQPage',mainEntity:FAQ.secciones.flatMap(s=>s.items).map(q=>({'@type':'Question',name:q.q.es,acceptedAnswer:{'@type':'Answer',text:q.a.es.join(' ').replace(/\*\*/g,'')}}))};}
   const url=origin+path.replace(/\/+$/,'');
-  const tags=`<link rel="canonical" href="${X(url||origin+'/')}"><meta property="og:type" content="${ld?'product':'website'}"><meta property="og:site_name" content="Fil i Clau"><meta property="og:title" content="${X(title)}"><meta property="og:description" content="${X(desc)}"><meta property="og:url" content="${X(url||origin+'/')}">${img?`<meta property="og:image" content="${X(img)}">`:''}<meta name="twitter:card" content="summary_large_image">${ld?`<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>`:''}${status===404||seg[0]==='carrito'||seg[0]==='gracias'?'<meta name="robots" content="noindex">':''}`;
+  const tags=`<link rel="canonical" href="${X(url||origin+'/')}"><meta property="og:type" content="${seg[0]==='producto'?'product':'website'}"><meta property="og:site_name" content="Fil i Clau"><meta property="og:title" content="${X(title)}"><meta property="og:description" content="${X(desc)}"><meta property="og:url" content="${X(url||origin+'/')}">${img?`<meta property="og:image" content="${X(img)}">`:''}<meta name="twitter:card" content="summary_large_image">${ld?`<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>`:''}${status===404||seg[0]==='carrito'||seg[0]==='gracias'?'<meta name="robots" content="noindex">':''}`;
   return{title,desc,tags,status};
 }
 function render(html,path,origin){
@@ -82,7 +85,7 @@ function render(html,path,origin){
   return{html,status:m.status};
 }
 function sitemap(origin){
-  const urls=['/','/colecciones',...Object.keys(CAT.colecciones).map(c=>'/colecciones/'+c),...CAT.productos.map(p=>'/producto/'+p.id),'/contacto'];
+  const urls=['/','/colecciones',...Object.keys(CAT.colecciones).map(c=>'/colecciones/'+c),...CAT.productos.map(p=>'/producto/'+p.id),'/faq','/contacto'];
   return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(x=>`<url><loc>${origin}${x==='/'?'':x}${x==='/'?'/':''}</loc></url>`).join('')}</urlset>`;
 }
 

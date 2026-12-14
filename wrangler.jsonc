@@ -7,6 +7,6 @@
     "directory": "./public",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*", "/sitemap.xml", "/producto/*", "/colecciones", "/colecciones/*", "/contacto", "/carrito", "/gracias", "/legal/*"]
+    "run_worker_first": ["/api/*", "/sitemap.xml", "/producto/*", "/colecciones", "/colecciones/*", "/contacto", "/faq", "/carrito", "/gracias", "/legal/*"]
   }
 }
