@@ -43,3 +43,16 @@ form label{display:block;margin:12px 0 4px;font-weight:500}input,select,textarea
 @media(max-width:760px){.feat,.cgrid{grid-template-columns:1fr}.grid3{grid-template-columns:repeat(2,1fr)}.feat h2{font-size:1.8rem}#foot .hecho{font-size:1.7rem}}
 
 .sl.logo img{object-fit:contain;background:#fff;padding:8px}
+
+/* carrusel aleatorio del inicio */
+.hslide{position:relative;display:block;border-radius:20px;aspect-ratio:1;overflow:hidden;box-shadow:0 12px 40px #0002;background:#fff}.hslide img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;object-fit:cover;opacity:0;transition:opacity 1s ease}.hslide img.on{opacity:1}
+/* líneas de hilo en la esquina superior derecha de la portada de cada colección */
+.feat{position:relative;overflow:hidden}.feat>*{position:relative;z-index:1}.feat::before{content:"";position:absolute;z-index:0;top:0;right:0;width:150px;height:150px;pointer-events:none;clip-path:polygon(0 0,100% 0,100% 100%);background:repeating-linear-gradient(45deg,var(--m) 0 1.5px,transparent 1.5px 10px)}
+@media(max-width:760px){.feat::before{width:90px;height:90px}}
+/* tipo de madera */
+.wd{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 14px}.wd .w{position:relative;display:inline-block;margin:0}.wd .w input{position:absolute;opacity:0;width:0;height:0}.wd .w span{display:block;padding:10px 18px;border-radius:10px;background:var(--h);color:var(--k);border:1px solid #0003;cursor:pointer;font-weight:500}.wd .w input:checked+span{outline:2px solid #1b2a3a;outline-offset:3px}.wd .w input:focus-visible+span{outline:2px dashed #1b2a3a;outline-offset:3px}
+/* contacto centrado */
+.contact{max-width:640px;text-align:center}.contact .cint{font-size:1.1rem;margin:0 0 26px}
+.igbig{display:inline-flex;align-items:center;gap:16px;text-decoration:none;color:var(--ca);background:#fff;border-radius:18px;padding:14px 26px 14px 16px;box-shadow:0 2px 10px #0001;margin:0 0 30px;transition:transform .2s}.igbig:hover{transform:translateY(-2px)}
+.igi{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--oc),var(--fr) 55%,var(--vi))}.igi svg{width:30px;height:30px}.igt{display:flex;flex-direction:column;text-align:left;line-height:1.3}.igt b{font:400 1.35rem 'Josefin Sans',Arial,sans-serif}.igt small{color:#6a6a68;font-size:.9rem}
+.cform{text-align:left;background:#fff;border-radius:20px;padding:26px 28px 8px;box-shadow:0 2px 10px #0001;border-top:5px solid var(--tq)}

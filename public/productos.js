@@ -36,3 +36,6 @@ const P=[
 ['macarena','tradicion','Macarena','Macarena',45,{},r('macarena',1)],
 ['logo-personalizado','negocios','Logo personalizado','Logo personalitzat',60,{sizes:[['P',0],['M',30],['G',60]]},['img/logo-adriartico-1.jpg','img/logo-neurofeedback-1.jpg','img/logo-noavision-1.jpg','img/logo-badminton-1.jpg','img/logo-comiberica-1.jpg','img/logo-dentista-1.jpg','img/logo-fisioterapia-1.jpg','img/logo-marieta-1.jpg']]
 ].map(([id,cat,es,va,price,o,imgs])=>({id,cat,es,va,price,...o,imgs}));
+
+// Tipos de madera: [español, valenciano, color de fondo, color del texto]
+const WOODS=[['Pino natural','Pi natural','#E6C58F','#3E3E3D'],['Roble claro','Roure clar','#C99A5B','#3E3E3D'],['Cerezo','Cirerer','#A4542F','#FFFFFF']];
