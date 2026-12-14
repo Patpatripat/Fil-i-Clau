@@ -11,7 +11,8 @@
    "52"
   ],
   "minPedido": 10,
-  "nota": "Edita aquí precios, tamaños y envíos. Precio final = price + add del tamaño (+ LED si procede). El envío de varios cuadros es provisional: se cobra el más caro."
+  "nota": "Precio final = price + add del tamaño (+ LED). Envío de varios cuadros: tarifa del mayor + envioExtra.",
+  "envioExtra": 2
  },
  "colecciones": {
   "infantil": {
@@ -101,14 +102,17 @@
   "mapa": [
    {
     "k": "sP",
+    "n": "30x55",
     "add": 0
    },
    {
     "k": "sM",
+    "n": "40x65",
     "add": 15
    },
    {
     "k": "sG",
+    "n": "50x85",
     "add": 35
    }
   ],
@@ -147,29 +151,62 @@
     "n": "15x30",
     "add": 20
    }
+  ],
+  "sq": [
+   {
+    "n": "20x20",
+    "add": 0
+   },
+   {
+    "n": "30x30",
+    "add": 10
+   },
+   {
+    "n": "40x40",
+    "add": 20
+   }
+  ],
+  "tall": [
+   {
+    "n": "15x30",
+    "add": 0
+   },
+   {
+    "n": "25x40",
+    "add": 10
+   },
+   {
+    "n": "35x50",
+    "add": 20
+   }
   ]
  },
  "envio": {
   "por_tamano": {
-   "20x30": 3.95,
-   "30x40": 4.95,
-   "Ø30": 4.95,
-   "20-30": 4.95,
-   "P": 4.95,
-   "40x50": 5.95,
-   "Ø40": 5.95,
-   "Ø50": 5.95,
-   "30-40": 5.95,
-   "M": 5.95,
-   "50-60": 6.95,
-   "G": 6.95,
-   "70-80": 9.95,
    "15x20": 3.95,
    "15x25": 3.95,
-   "15x30": 3.95
+   "15x30": 3.95,
+   "20x20": 4.95,
+   "20x30": 5.5,
+   "30x30": 5.5,
+   "30x40": 5.95,
+   "25x40": 6.5,
+   "40x40": 6.5,
+   "40x50": 6.95,
+   "35x50": 6.95,
+   "Ø30": 5.5,
+   "Ø40": 6.5,
+   "Ø50": 8.95,
+   "30x55": 8.95,
+   "40x65": 10.95,
+   "50x85": 10.95,
+   "20-30": 5.5,
+   "30-40": 6.5,
+   "50-60": 8.95,
+   "70-80": 10.95
   },
   "recogida": "Recogida gratuita en Sevilla: 0 €, sin dirección.",
-  "nota": "Clave = tamaño (Ø = diámetro). Tabla: 15x30/20x20/20x30 3,95; 30x30/30x40 4,95; 40x40/40x50 5,95; 60 cm 6,95; 90 cm 9,95; 120 cm 16,95. Asignación de Mapamundi (P/M/G), diámetros y logos es provisional."
+  "nota": "Fila igual o inmediatamente superior de la tabla. Clave = tamaño (Ø = diámetro)."
  },
  "maderas": [
   {
@@ -281,16 +318,16 @@
    "css": "'Josefin Sans',sans-serif"
   },
   {
-   "id": "howell",
+   "id": "sacramento",
    "es": "Manuscrita",
    "va": "Manuscrita",
-   "css": "'Howell',cursive"
+   "css": "'Sacramento',cursive"
   },
   {
-   "id": "hibernate",
+   "id": "pacifico",
    "es": "Infantil",
    "va": "Infantil",
-   "css": "'Hibernate',cursive"
+   "css": "'Pacifico',cursive"
   },
   {
    "id": "alkalami",
@@ -511,7 +548,7 @@
     "/img/estrella-led-1.jpg",
     "/img/estrella-led-2.jpg"
    ],
-   "sizes": "std"
+   "sizes": "sq"
   },
   {
    "id": "tipi",
@@ -604,7 +641,11 @@
     "/img/friends-4.jpg",
     "/img/friends-5.jpg"
    ],
-   "sizes": "std"
+   "sizes": "tall",
+   "info": {
+    "es": "Medida: 15x30 cm. Incluye la cuerda y las pinzas.",
+    "va": "Mida: 15x30 cm. Inclou la corda i les pinces."
+   }
   },
   {
    "id": "tejado-cuelgallaves",
@@ -679,7 +720,7 @@
     "/img/arbol-navidad-flecos-2.jpg",
     "/img/arbol-navidad-flecos-3.jpg"
    ],
-   "sizes": "std"
+   "sizes": "tall"
   },
   {
    "id": "corona-iniciales",
@@ -728,7 +769,7 @@
    "va": "Icona Mare de Déu del Rocío",
    "price": 40,
    "imgs": [
-    "/img/virgen-rocio-2.jpg"
+    "/img/icono-rocio-1.jpg"
    ],
    "sizes": "std"
   },

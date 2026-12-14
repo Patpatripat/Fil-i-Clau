@@ -6,31 +6,31 @@
   ],
   [
    "20 × 20 cm",
-   "3,95 €"
+   "4,95 €"
   ],
   [
    "30 × 30 cm",
-   "4,95 €"
+   "5,50 €"
   ],
   [
    "30 × 40 cm",
-   "4,95 €"
+   "5,95 €"
   ],
   [
    "40 × 40 cm",
-   "5,95 €"
+   "6,50 €"
   ],
   [
    "40 × 50 cm",
-   "5,95 €"
-  ],
-  [
-   "60 cm",
    "6,95 €"
   ],
   [
+   "60 cm",
+   "8,95 €"
+  ],
+  [
    "90 cm",
-   "9,95 €"
+   "10,95 €"
   ],
   [
    "120 cm",
@@ -185,10 +185,10 @@
      },
      "a": {
       "es": [
-       "El plazo habitual de elaboración es de aproximadamente 15 días laborables. Recuerda que cada creación se realiza a mano y necesita su tiempo. A este plazo habrá que añadir el tiempo de transporte si has elegido envío a domicilio."
+       "El plazo habitual de elaboración es de como mínimo 15 días naturales. Recuerda que cada creación se realiza a mano y necesita su tiempo. A este plazo habrá que añadir el tiempo de transporte si has elegido envío a domicilio."
       ],
       "va": [
-       "El termini habitual d’elaboració és d’aproximadament 15 dies laborables. Recorda que cada creació es fa a mà i necessita el seu temps. A este termini caldrà afegir-hi el temps de transport si has triat enviament a domicili."
+       "El termini habitual d’elaboració és d’com a mínim 15 dies naturals. Recorda que cada creació es fa a mà i necessita el seu temps. A este termini caldrà afegir-hi el temps de transport si has triat enviament a domicili."
       ]
      }
     }
@@ -219,10 +219,10 @@
      },
      "a": {
       "es": [
-       "Los gastos de envío comienzan desde 3,95 € y varían según el tamaño del cuadro."
+       "Los gastos de envío comienzan desde 3,95 € y varían según el tamaño del cuadro. Los envíos incluyen número de seguimiento y seguro. Si tu pedido incluye varios cuadros, el envío es el del cuadro más grande más 2 €."
       ],
       "va": [
-       "Les despeses d’enviament comencen des de 3,95 € i varien segons la mida del quadre."
+       "Les despeses d’enviament comencen des de 3,95 € i varien segons la mida del quadre. Els enviaments inclouen número de seguiment i assegurança. Si la teua comanda inclou diversos quadres, l’enviament és el del quadre més gran més 2 €."
       ]
      },
      "tabla": 1

@@ -32,7 +32,7 @@ async function checkout(req,env,u){
   if(!pick&&!zoneOk(String(b.cp||'')))return json({error:'zona'},400);
   const priced=items.map(priceItem);
   if(priced.some(x=>!x))return json({error:'item'},400);
-  const ship=pick?0:Math.max(...priced.map(x=>x.ship)),no=String(b.pedido||'').slice(0,20);
+  const ship=pick?0:Math.max(...priced.map(x=>x.ship))+(priced.length>1?(CAT.config.envioExtra||0):0),no=String(b.pedido||'').slice(0,20);
   const total=priced.reduce((a,x)=>a+x.cents,0)+Math.round(ship*100);
   if(total<CAT.config.minPedido*100)return json({error:'amount'},400);
   const det=Array.isArray(b.detalles)?b.detalles:[];
@@ -49,7 +49,9 @@ async function checkout(req,env,u){
   };
   priced.forEach((x,i)=>line(i,`Fil i Clau · ${x.p.es} · ${slabel(x.s)}`,String(det[i]||'').replace(/^[^·]*· /,''),x.cents));
   if(!pick)line(priced.length,'Envío (España peninsular)','',Math.round(ship*100));
-  p.set('metadata[pedido]',no);
+  const cli=b.cli||{},m=(k,v)=>p.set('metadata['+k+']',String(v||'—').slice(0,500));
+  m('pedido',no);m('entrega',pick?'Recogida gratuita en Sevilla':'Envío a domicilio');m('cliente',cli.cliente);m('telefono',cli.telefono);m('direccion',pick?'':`${cli.direccion||''}, ${cli.cp||''} ${cli.ciudad||''}`);m('fecha',cli.fecha);m('comentarios',cli.comentarios);m('envio_eur',ship);
+  priced.forEach((x,i)=>m('cuadro_'+(i+1),det[i]||x.p.es));
   p.set('payment_intent_data[metadata][pedido]',no);
   p.set('payment_intent_data[description]',`Pedido ${no} · ${priced.length} cuadro(s)`);
   const r=await fetch('https://api.stripe.com/v1/checkout/sessions',{method:'POST',headers:{Authorization:'Bearer '+env.STRIPE_SECRET_KEY,'Content-Type':'application/x-www-form-urlencoded'},body:p});
@@ -89,10 +91,45 @@ function sitemap(origin){
   return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(x=>`<url><loc>${origin}${x==='/'?'':x}${x==='/'?'/':''}</loc></url>`).join('')}</urlset>`;
 }
 
+// ---------- Webhook de Stripe: confirma el pago y envía el correo del pedido ----------
+async function verify(raw,header,secret){
+  let t;const v1=[];
+  for(const kv of String(header||'').split(',')){const[k,v]=kv.split('=');if(k==='t')t=v;if(k==='v1')v1.push(v)}
+  if(!t||!v1.length||Math.abs(Date.now()/1000-Number(t))>300)return false;
+  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+  const sig=await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(t+'.'+raw));
+  const hex=[...new Uint8Array(sig)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  return v1.some(v=>{if(v.length!==hex.length)return false;let d=0;for(let i=0;i<hex.length;i++)d|=hex.charCodeAt(i)^v.charCodeAt(i);return d===0});
+}
+const mail=(env,to,subject,html,reply)=>fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({from:env.MAIL_FROM||'Fil i Clau <onboarding@resend.dev>',to:[to],subject,html,...(reply?{reply_to:reply}:{})})});
+async function paid(env,s){
+  const m=s.metadata||{},cd=s.customer_details||{},client=cd.email||s.customer_email,eur=((s.amount_total||0)/100).toFixed(2).replace('.',',')+' €';
+  const rows=[['Pedido',m.pedido],['Estado','PAGADO ('+eur+')'],['Entrega',m.entrega],['Dirección',m.direccion],['Cliente',m.cliente||cd.name],['Correo',client],['Teléfono',m.telefono||cd.phone],['Fecha deseada',m.fecha],['Comentarios',m.comentarios],['Gastos de envío',m.envio_eur?m.envio_eur+' €':'—']];
+  Object.keys(m).filter(k=>k.startsWith('cuadro_')).sort((a,b)=>a.slice(7)-b.slice(7)).forEach(k=>rows.push(['Cuadro '+k.slice(7),m[k]]));
+  const html='<table cellpadding="6">'+rows.map(([a,b])=>`<tr><td><b>${X(a)}</b></td><td>${X(b||'—')}</td></tr>`).join('')+'</table>';
+  const r=await mail(env,env.MAIL_TO||'contact@filiclau.com','Pedido PAGADO '+(m.pedido||'')+' · '+eur,html,client);
+  if(!r.ok)return false;
+  if(env.MAIL_FROM&&client)await mail(env,client,'Hemos recibido tu pedido · Fil i Clau',`<p>¡Gracias! Hemos recibido tu pago de ${X(eur)}. Te escribiremos para confirmar los detalles.</p>`+html);
+  return true;
+}
+async function webhook(req,env){
+  if(req.method!=='POST')return json({error:'method'},405);
+  if(!env.STRIPE_WEBHOOK_SECRET||!env.RESEND_API_KEY)return json({error:'not_configured'},503); // Stripe reintentará
+  const raw=await req.text();
+  if(!await verify(raw,req.headers.get('stripe-signature'),env.STRIPE_WEBHOOK_SECRET))return json({error:'firma'},400);
+  let ev;try{ev=JSON.parse(raw)}catch(e){return json({error:'bad_request'},400)}
+  const s=ev.data&&ev.data.object;
+  if((ev.type==='checkout.session.completed'||ev.type==='checkout.session.async_payment_succeeded')&&s&&s.payment_status==='paid'){
+    if(!await paid(env,s))return json({error:'mail'},500);
+  }
+  return json({received:true});
+}
+
 export default{
   async fetch(req,env){
     const u=new URL(req.url);
     if(u.pathname==='/api/checkout')return checkout(req,env,u);
+    if(u.pathname==='/api/webhook')return webhook(req,env);
     if(u.pathname==='/sitemap.xml')return new Response(sitemap(u.origin),{headers:{'content-type':'application/xml;charset=utf-8'}});
     if(req.method==='GET'&&!/\.[a-z0-9]+$/i.test(u.pathname)){
       const res=await env.ASSETS.fetch(new Request(new URL('/',req.url)));

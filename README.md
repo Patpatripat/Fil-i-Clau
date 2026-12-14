@@ -18,8 +18,9 @@ Las preguntas están en `public/faq.json` (ES y VA). La tabla de tarifas de la F
 ## URLs reales y SEO
 La web usa direcciones como `/producto/cometa` y `/colecciones/hogar`. Los enlaces antiguos con `#` redirigen solos. `sitemap.xml` se genera solo; `robots.txt` apunta a él. Tras publicar, da de alta el sitio en Google Search Console y envía `https://www.filiclau.com/sitemap.xml`.
 
-## Pendiente
-Correo del pedido solo tras el pago confirmado (webhook de Stripe + Resend), fotos del proceso, textos legales definitivos, FAQ, tarifas de envío por tamaño y alojar Josefin Sans y Dancing Script en la web (hoy vienen de Google Fonts).
+## Correo tras el pago (webhook)
+- Stripe → Webhooks → `https://www.filiclau.com/api/webhook`, eventos `checkout.session.completed` y `checkout.session.async_payment_succeeded`.
+- Secretos en Cloudflare: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY`. Opcionales: `MAIL_FROM` (dominio verificado en Resend; activa el correo al cliente) y `MAIL_TO`.
 
 ## Licencias de tipografías
-Alkalami: OFL (incluida). Howell y Hibernate: comprueba que su licencia permite uso comercial en web; el pack "Howell Rode" indica que el uso comercial requiere compra.
+Alkalami, Sacramento y Pacifico: SIL OFL (uso comercial permitido).
