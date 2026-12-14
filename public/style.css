@@ -117,8 +117,8 @@ input,select,textarea{width:100%;font:inherit;padding:10px;border:1px solid #cfc
 .cartl{position:relative;display:inline-flex;align-items:center}.cartl svg{display:block}.cartl .cnt{position:absolute;top:-9px;right:-11px}
 .about{grid-template-columns:.6fr 2fr;gap:32px}.about .logo-big{max-width:200px}
 .whatw{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:center}.whatw .what{max-width:none;text-align:left}
-.octimg{width:100%;max-width:320px;aspect-ratio:1;object-fit:cover;margin:auto;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
-#foot .flogo{display:block;margin:18px auto 0;width:150px;height:150px}
+.octimg{width:100%;max-width:320px;aspect-ratio:1;object-fit:cover;margin:auto;clip-path:polygon(50% 0,85.35% 14.65%,100% 50%,85.35% 85.35%,50% 100%,14.65% 85.35%,0 50%,14.65% 14.65%)}
+#foot .flogo{display:block;margin:18px auto 0;width:130px;height:130px}
 .feat::before{background:repeating-linear-gradient(45deg,var(--m) 0 5px,transparent 5px 17px)}
 .feat{padding:16px 20px;gap:28px}.feat img{max-height:340px}.feat>div{align-self:center}
 .tabs a{transition:all .3s ease}.tabs a:hover{padding-left:28px;padding-right:28px;box-shadow:0 4px 14px #0002}.tabs a.on{transform:scale(1.06);box-shadow:0 4px 14px #0003;font-weight:600}
@@ -131,3 +131,11 @@ input,select,textarea{width:100%;font:inherit;padding:10px;border:1px solid #cfc
 .cw:hover .cprev,.cw:focus-within .cprev{transform:none}
 .cw .cbtn{width:76%;margin-inline:auto;font-size:1.4rem;font-weight:600;padding:14px 18px;transition:width .35s ease,box-shadow .3s}
 .cw:hover .cbtn,.cw:focus-within .cbtn{width:92%}}
+
+/* ---- v3: tarjetas de colecciones y carrusel ---- */
+@media(min-width:901px){
+.cw{background:var(--bg);padding-top:14px}
+.cw .cprev{background:transparent;height:190px}
+.cw .cbtn{background:#fff;color:var(--c)}
+.car{max-width:880px;margin-inline:auto}
+.car .sl{flex:0 0 calc((100% - 40px)/3)}}

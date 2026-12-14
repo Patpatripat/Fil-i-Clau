@@ -104,9 +104,10 @@ ${hilo()}
 <section class="wrap whatw"><div class="what"><h2>${t('what')}</h2><p>${t('a0')}</p><p>${t('a0b')}</p></div><img class="octimg" src="/img/proceso.jpg" alt="Clavos e hilo sobre madera en la playa" loading="lazy"></section>
 ${hilo()}
 <section class="wrap esencia"><h2>${t('ess')}</h2><div class="grid4">${[1,2,3,4].map(n=>`<div class="tc"><span class="ico">${ICON['v'+n]}</span><h3>${t('v'+n)}</h3><p>${t('v'+n+'t')}</p></div>`).join('')}</div></section>
+${hilo()}
 <section class="wrap"><h2 class="ctr">${t('how')}</h2><div class="flow">${[1,2,3,4].map(n=>`<div class="tc step"><span class="num">${n}</span><span class="ico">${ICON['h'+n]}</span><h3>${t('h'+n)}</h3><p>${t('h'+n+'t')}</p></div>`).join('')}</div></section>
 ${hilo()}
-<section class="wrap"><h2 class="ctr">${t('colsh')}</h2><div class="cbtns">${Object.keys(CATS).map(c=>`<div class="cw"><a class="cbtn" href="/colecciones/${c}" style="--m:${CATS[c].m};--i:${CATS[c].i}"><span>${CATS[c][L]}</span><b>›</b></a><img class="cprev" src="${CAT.portadas[c]}" alt="" loading="lazy"></div>`).join('')}</div></section>
+<section class="wrap"><h2 class="ctr">${t('colsh')}</h2><div class="cbtns">${Object.keys(CATS).map(c=>`<div class="cw" style="--c:${CATS[c].c};--bg:${CATS[c].bg}"><a class="cbtn" href="/colecciones/${c}" style="--m:${CATS[c].m};--i:${CATS[c].i}"><span>${CATS[c][L]}</span><b>›</b></a><img class="cprev" src="${CAT.portadas[c]}" alt="" loading="lazy"></div>`).join('')}</div></section>
 ${hilo()}
 <section class="wrap"><h2>${t('feat')}</h2><div class="car"><button class="arr" onclick="sl(-1)" aria-label="Anterior">‹</button><div class="track" id="trk">${slides()}</div><button class="arr r" onclick="sl(1)" aria-label="Siguiente">›</button></div></section>`;
 
@@ -191,7 +192,7 @@ const page=a=='colecciones'?cols(h[1]):a=='producto'?product(h[1]):a=='contacto'
 $('#app').innerHTML=page;
 const on=k=>a==k||(k=='home'&&a=='')?'on':'';
 $('#top').innerHTML=`<a href="/"><img src="/img/logo-horizontal.png" alt="Fil i Clau"></a><nav><a class="${on('home')}" href="/">${t('home')}</a><a class="${on('colecciones')}" href="/colecciones">${t('cols')}</a><a class="${on('faq')}" href="/faq">${t('faq')}</a><a class="${on('contacto')}" href="/contacto">${t('contact')}</a><a class="cartl ${on('carrito')}" href="/carrito" aria-label="${t('cart')}">${CARTI}${CART.length?`<span class="cnt">${CART.length}</span>`:''}</a><button onclick="setLang()">${L=='es'?'VAL':'ES'}</button></nav>`;
-$('#foot').innerHTML=`<p class="hecho">${t('rights')}</p><p><a href="${IG}" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:${MAIL}">${MAIL}</a></p><p><a href="/legal/aviso">${t('aviso')}</a><a href="/legal/priv">${t('priv')}</a><a href="/legal/cond">${t('cond')}</a></p><p>© Fil i Clau</p><img class="flogo" src="/img/logo-pie.png" alt="Fil i Clau" width="150" height="150" loading="lazy">`;
+$('#foot').innerHTML=`<p class="hecho">${t('rights')}</p><p><a href="${IG}" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:${MAIL}">${MAIL}</a></p><p><a href="/legal/aviso">${t('aviso')}</a><a href="/legal/priv">${t('priv')}</a><a href="/legal/cond">${t('cond')}</a></p><p>© Fil i Clau</p><img class="flogo" src="/img/logo-pie2.png" alt="Fil i Clau" width="130" height="130" loading="lazy">`;
 const pr=a=='producto'?byId(h[1]):null;document.title=pr?pn(pr)+' · Fil i Clau':a=='colecciones'&&CATS[h[1]]?CATS[h[1]][L]+' · Fil i Clau':a=='faq'?t('faqt')+' · Fil i Clau':'Fil i Clau · Arte en hilo y madera';
 document.documentElement.lang=L=='es'?'es':'ca-valencia';
 if(!location.hash)scrollTo(0,0);bindP();bindK();bindC();startHero();loadFaq()}
