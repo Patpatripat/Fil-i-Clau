@@ -1,0 +1,200 @@
+/* Fil i Clau · web estática bilingüe (ES / VA).
+   Los productos, precios, tamaños, maderas y envíos están en catalogo.json (se comparte con el servidor de pagos). */
+const KEY='f7bdba79-f66e-4777-8c2a-1d479ec1b21b',MAIL='contact@filiclau.com',IG='https://www.instagram.com/fil_i_clau/';
+
+const T={es:{home:'Inicio',cols:'Colecciones',contact:'Contacto',cart:'Carrito',colsh:'Nuestras colecciones',tag:'Hilos que conectan',hero_t:'Arte en hilorama hecho a mano',hero_s:'Cuadros personalizados para llenar rincones especiales.',hero_b:'Ver colecciones',feat:'Piezas destacadas',all:'Todas',from:'Desde',
+how:'Cómo funciona',h1:'Elige tu diseño',h1t:'Busca en las colecciones el cuadro que te guste.',h2:'Personalízalo',h2t:'Elige tamaño, nombre, colores y extras.',h3:'Pago online',h3t:'Pago seguro al hacer el pedido, sin dar datos bancarios.',h4:'Recíbelo hecho a mano',h4t:'Tardamos 15 días como mínimo, según la pieza.',
+what:'Pero..., ¿qué es el hilorama?',faq:'FAQ',faqt:'Preguntas frecuentes',tarifas:'Consultar tarifas de envío',a0:'El hilorama es una técnica basada en el hilado de lana o hilo entre clavos colocados siguiendo una forma concreta para trazar un diseño concreto. En inglés se conoce como «string art».',a0b:'Cada cuadro se hace a mano, uno a uno, y se personaliza para ti.',abm:'Conoce nuestra historia',
+hist:'Nuestra historia',histsub:'Hilos que cuentan historias',
+s1:'Fil i Clau nace de una pasión que, casi sin darme cuenta, se convirtió en una forma de crear, expresar y conectar con las personas que más quiero.',
+s2:'Todo empezó con un cuadro para decorar mi propia casa. Sin conocer previamente la técnica, pero con curiosidad y muchas ganas de experimentar, descubrí el hilorama, también conocido como string art: una técnica artesanal que transforma hilos y clavos en diseños llenos de vida.',
+s3:'Lo que comenzó como un pequeño hobby fue creciendo hasta convertirse en una manera de expresar emociones y crear recuerdos únicos.',
+s4:'Fil i Clau significa «hilo y clavo» en valenciano. Un nombre que guarda un significado muy especial: un homenaje a mi hermana Claudia y a La Terreta, la tierra de donde vengo.',
+s5:'Hoy, cada creación conserva esa misma esencia: el cariño por lo hecho a mano, la atención a los pequeños detalles y la ilusión de transformar una idea en algo que perdure.',
+s6:'Porque detrás de cada hilo hay una historia que merece ser contada.',
+ess:'Nuestra esencia',v1:'Artesanía',v1t:'El valor del tiempo y los pequeños detalles.',v2:'Conexión',v2t:'Hilos que unen personas, emociones y recuerdos.',v3:'Singularidad',v3t:'Creaciones únicas, porque cada historia también lo es.',v4:'Alegría',v4t:'Color, creatividad y emoción en cada pieza.',
+size:'Tamaño',sP:'Pequeño',sM:'Mediano',sG:'Grande',sXG:'Muy grande',led:'Añadir luz LED',ledi:'Incluye luz LED',ledl:'Luz LED',wood:'Tipo de madera',
+nm:'Nombre que quieres que aparezca',dt:'¿Qué detalle te gustaría que apareciera?',dtn:'Se elegirá un diseño del detalle que sea gráficamente sencillo para garantizar un buen resultado en la técnica de hilorama.',font:'Tipografía',
+euc:'Eucalipto preservado',flo:'Flores preservadas (elige las que quieras)',colors:'Colores del hilo',date:'¿Para cuándo lo necesitas? (opcional)',datemin:'Mínimo 15 días de elaboración desde el encargo.',
+logon:'¿Tienes ya tu logo? Envíanoslo desde Contacto o por Instagram.',logol:'Enviar mi logo',
+add:'Añadir al carrito',price:'Precio',cpick:'Toca los colores que te gusten',see:'Ver y personalizar',
+cempty:'Tu carrito está vacío.',keep:'Seguir comprando',rm:'Quitar',sub:'Subtotal',ship:'Envío (España peninsular)',total:'Total',
+you:'Tus datos',name:'Nombre y apellidos',email:'Correo electrónico',phone:'Teléfono',addr:'Dirección de envío',cp:'Código postal',city:'Ciudad',notes:'Comentarios (opcional)',
+acc:'He leído y acepto la política de privacidad y las condiciones de venta.',send:'Hacer pedido y pagar',
+zona:'De momento solo enviamos a la España peninsular (no a Canarias, Baleares, Ceuta ni Melilla).',dl:'Envío a domicilio (España peninsular, con seguimiento y seguro)',pk:'Recogida gratuita en Sevilla',pkn:'Sin dirección de envío: te escribiremos para quedar.',err:'No hemos podido iniciar el pago. Inténtalo de nuevo o escríbenos a '+MAIL,nopay:'El pago online no está disponible ahora mismo. Escríbenos a '+MAIL,
+pokt:'¡Pago recibido, gracias!',pokp:'Hemos recibido tu pedido y tu pago. Te escribiremos por correo para confirmar los detalles y, si quieres, enviarnos fotos de referencia.',
+cth:'Contacto',ci:'¿Tienes una idea, una duda o quieres un diseño a tu medida? Escríbenos.',igt:'Síguenos y mira los últimos trabajos',cn:'Nombre',ce:'Correo electrónico',cs:'Asunto',cm:'Mensaje',cgo:'Enviar mensaje',cok:'¡Mensaje enviado! Te respondemos lo antes posible.',cerr:'No hemos podido enviar el mensaje. Escríbenos a '+MAIL,
+aviso:'Aviso legal',priv:'Privacidad',cond:'Condiciones de venta',rights:'Hecho a mano y con detalle',ps:'Cada pieza se fabrica a medida: no admite devolución por desistimiento.',yes:'Sí',no:'No',inc:'Incluida',
+nf:'Esta página no existe.'},
+va:{home:'Inici',cols:'Col·leccions',contact:'Contacte',cart:'Carret',colsh:'Les nostres col·leccions',tag:'Fils que connecten',hero_t:'Art en hilorama fet a mà',hero_s:'Quadres personalitzats per a omplir racons especials.',hero_b:'Veure col·leccions',feat:'Peces destacades',all:'Totes',from:'Des de',
+how:'Com funciona',h1:'Tria el teu disseny',h1t:'Busca a les col·leccions el quadre que t’agrade.',h2:'Personalitza’l',h2t:'Tria mida, nom, colors i extres.',h3:'Pagament en línia',h3t:'Pagament segur en fer la comanda, sense donar dades bancàries.',h4:'Rep-lo fet a mà',h4t:'Tardem 15 dies com a mínim, segons la peça.',
+what:'Però..., què és el hilorama?',faq:'FAQ',faqt:'Preguntes freqüents',tarifas:'Consultar tarifes d’enviament',a0:'El hilorama és una tècnica basada en el filat de llana o fil entre claus col·locats seguint una forma concreta per a traçar un disseny concret. En anglés es coneix com a «string art».',a0b:'Cada quadre es fa a mà, un a un, i es personalitza per a tu.',abm:'Coneix la nostra història',
+hist:'La nostra història',histsub:'Fils que conten històries',
+s1:'Fil i Clau naix d’una passió que, quasi sense adonar-me’n, es va convertir en una manera de crear, expressar i connectar amb les persones que més estime.',
+s2:'Tot va començar amb un quadre per a decorar ma casa. Sense conéixer prèviament la tècnica, però amb curiositat i moltes ganes d’experimentar, vaig descobrir el hilorama, també conegut com a string art: una tècnica artesanal que transforma fils i claus en dissenys plens de vida.',
+s3:'Allò que va començar com un xicotet hobby va anar creixent fins a convertir-se en una manera d’expressar emocions i crear records únics.',
+s4:'Fil i Clau vol dir «hilo y clavo» en valencià. Un nom que guarda un significat molt especial: un homenatge a la meua germana Claudia i a la Terreta, la terra d’on vinc.',
+s5:'Hui, cada creació conserva eixa mateixa essència: l’afecte pel fet a mà, l’atenció als xicotets detalls i la il·lusió de transformar una idea en alguna cosa que perdure.',
+s6:'Perquè darrere de cada fil hi ha una història que mereix ser contada.',
+ess:'La nostra essència',v1:'Artesania',v1t:'El valor del temps i els xicotets detalls.',v2:'Connexió',v2t:'Fils que uneixen persones, emocions i records.',v3:'Singularitat',v3t:'Creacions úniques, perquè cada història també ho és.',v4:'Alegria',v4t:'Color, creativitat i emoció en cada peça.',
+size:'Mida',sP:'Xicoteta',sM:'Mitjana',sG:'Gran',sXG:'Molt gran',led:'Afegir llum LED',ledi:'Inclou llum LED',ledl:'Llum LED',wood:'Tipus de fusta',
+nm:'Nom que vols que aparega',dt:'Quin detall t’agradaria que isquera?',dtn:'Es triarà un disseny del detall que siga gràficament senzill per a garantir un bon resultat en la tècnica del hilorama.',font:'Tipografia',
+euc:'Eucaliptus preservat',flo:'Flors preservades (tria les que vulgues)',colors:'Colors del fil',date:'Per a quan el necessites? (opcional)',datemin:'Mínim 15 dies d’elaboració des de l’encàrrec.',
+logon:'Ja tens el teu logo? Envia’ns-el des de Contacte o per Instagram.',logol:'Enviar el meu logo',
+add:'Afegir al carret',price:'Preu',cpick:'Toca els colors que t’agraden',see:'Veure i personalitzar',
+cempty:'El teu carret està buit.',keep:'Continuar comprant',rm:'Llevar',sub:'Subtotal',ship:'Enviament (Espanya peninsular)',total:'Total',
+you:'Les teues dades',name:'Nom i cognoms',email:'Correu electrònic',phone:'Telèfon',addr:'Adreça d’enviament',cp:'Codi postal',city:'Ciutat',notes:'Comentaris (opcional)',
+acc:'He llegit i accepte la política de privacitat i les condicions de venda.',send:'Fer comanda i pagar',
+zona:'De moment només enviem a l’Espanya peninsular (no a Canàries, Balears, Ceuta ni Melilla).',dl:'Enviament a domicili (Espanya peninsular, amb seguiment i assegurança)',pk:'Arreplega gratuïta a Sevilla',pkn:'Sense adreça d’enviament: t’escriurem per a quedar.',err:'No hem pogut iniciar el pagament. Torna-ho a provar o escriu-nos a '+MAIL,nopay:'El pagament en línia no està disponible ara mateix. Escriu-nos a '+MAIL,
+pokt:'Pagament rebut, gràcies!',pokp:'Hem rebut la teua comanda i el teu pagament. T’escriurem per correu per a confirmar els detalls i, si vols, enviar-nos fotos de referència.',
+cth:'Contacte',ci:'Tens una idea, un dubte o vols un disseny a la teua mida? Escriu-nos.',igt:'Segueix-nos i mira els últims treballs',cn:'Nom',ce:'Correu electrònic',cs:'Assumpte',cm:'Missatge',cgo:'Enviar missatge',cok:'Missatge enviat! Et responem com abans.',cerr:'No hem pogut enviar el missatge. Escriu-nos a '+MAIL,
+aviso:'Avís legal',priv:'Privacitat',cond:'Condicions de venda',rights:'Fet a mà i amb detall',ps:'Cada peça es fabrica a mida: no admet devolució per desistiment.',yes:'Sí',no:'No',inc:'Inclosa',
+nf:'Aquesta pàgina no existeix.'}};
+
+let CAT,P,CATS,L='es',cur={},CART=[];
+try{L=localStorage.getItem('lang')||'es'}catch(e){}
+try{CART=JSON.parse(localStorage.getItem('fc-cart')||'[]')}catch(e){}
+const saveCart=()=>{try{localStorage.setItem('fc-cart',JSON.stringify(CART))}catch(e){}};
+const $=s=>document.querySelector(s),t=(k,lg=L)=>T[lg][k],pn=(p,lg=L)=>p[lg],byId=id=>P.find(p=>p.id==id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const E=n=>n.toLocaleString('es-ES',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' €';
+const tag=c=>`<span class="tag" style="background:${CATS[c].bg};color:${CATS[c].c}">${CATS[c][L]}</span>`;
+
+/* ---------- precios, tamaños y envío (la misma lógica está en src/worker.js) ---------- */
+const sizesOf=p=>CAT.tamanos[p.sizes],cfg=()=>CAT.config;
+const slabel=(s,lg=L)=>s.n?(s.k?t(s.k,lg)+' · ':'')+(s.d?'Ø':'')+s.n+' cm':t(s.k,lg);
+const skey=s=>(s.d?'Ø':'')+(s.n||s.k);
+const unit=it=>{const p=byId(it.id);return p.price+sizesOf(p)[it.s].add+(it.led&&p.led=='opt'?cfg().led:0)};
+const shipOf=it=>{const p=byId(it.id),v=CAT.envio.por_tamano[skey(sizesOf(p)[it.s])];return typeof v=='number'?v:cfg().envioBase};
+let PICK=false;
+const sumCart=()=>CART.reduce((a,i)=>a+unit(i),0),shipCart=()=>PICK||!CART.length?0:CART.reduce((a,i)=>Math.max(a,shipOf(i)),0)+(CART.length>1?(cfg().envioExtra||0):0);
+const zoneOk=cp=>/^\d{5}$/.test(cp)&&!cfg().cpExcluidos.includes(cp.slice(0,2));
+const nameOf=(list,es,lg=L)=>{const x=list.find(y=>y.es==es);return x?x[lg]:es};
+
+/* ---------- navegación con URLs reales (sin #) ---------- */
+function go(href){history.pushState(null,'',href);route()}
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||a.target||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.button||a.origin!==location.origin||/\.[a-z0-9]+$/i.test(a.pathname))return;e.preventDefault();go(a.pathname+a.search+a.hash)});
+addEventListener('popstate',route);
+if(/^#\//.test(location.hash))history.replaceState(null,'',location.hash.slice(1)||'/'); // enlaces antiguos con #
+
+/* ---------- iconos ---------- */
+const ic=p=>`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const ICON={v1:ic('<path d="M4 20 18 6"/><circle cx="19" cy="5" r="1.6"/><path d="M5 12c2.5 0 2.5 4 5 4s2.5-4 5-4"/>'),v2:ic('<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>'),v3:ic('<path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>'),v4:ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'),
+h1:ic('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/>'),h2:ic('<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'),h3:ic('<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 11h18M7 16h4"/>'),h4:ic('<path d="M4 9h16v11H4zM2 9h20V6H2zM12 6v14"/><path d="M12 6c-1-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-4-2-5 1"/>')};
+const IGI='<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>';
+
+const CARTI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.6l2.2 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8l1.5-7.7H6.2"/></svg>';
+/* ---------- piezas ---------- */
+const card=p=>`<a class="card" href="/producto/${p.id}"><img src="${p.imgs[0]}" alt="${esc(pn(p))}" loading="lazy"><div>${tag(p.cat)}<h3>${esc(pn(p))}</h3><p>${t('from')} ${E(p.price)}</p></div></a>`;
+const slides=()=>P.flatMap(p=>(p.cat=='negocios'?p.imgs:[p.imgs[0]]).filter(i=>!/-[23]\.\w+$/.test(i)).map(i=>`<a class="sl" href="/producto/${p.id}"><img src="${i}" alt="${esc(pn(p))}" loading="lazy"><span>${esc(pn(p))}</span></a>`)).join('');
+function sl(d,id='trk'){const k=document.getElementById(id);k.scrollBy({left:d*k.clientWidth*.8,behavior:'smooth'})}
+const hilo=()=>`<div class="hilo" aria-hidden="true"><i></i><i></i></div>`;
+const ALLI=()=>{const s=new Set(),o=[];P.forEach(p=>p.imgs.forEach(i=>{if(!s.has(i)){s.add(i);o.push([i,p.id])}}));return o};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let HQ=[],HL=null;
+function nextH(){if(!HQ.length){HQ=shuf(ALLI());if(HL&&HQ[0][0]==HL)HQ.push(HQ.shift())}const x=HQ.shift();HL=x[0];return x}
+function startHero(){clearInterval(window.ht);const f=$('#hs');if(!f)return;const im=f.querySelectorAll('img');let k=0;const x0=nextH();im[0].src=x0[0];im[0].classList.add('on');f.setAttribute('href','/producto/'+x0[1]);
+window.ht=setInterval(()=>{if(document.hidden)return;const x=nextH(),n=im[1-k],o=im[k];n.onload=()=>{n.classList.add('on');o.classList.remove('on');k=1-k;f.setAttribute('href','/producto/'+x[1])};n.src=x[0]},3800)}
+
+/* ---------- inicio ---------- */
+const home=()=>`<section class="hero"><div><p class="script">${t('tag')}</p><h1>${t('hero_t')}</h1><p>${t('hero_s')}</p><a class="btn" href="/colecciones">${t('hero_b')}</a></div><a id="hs" class="hslide" href="/colecciones"><img alt=""><img alt=""></a></section>
+${hilo()}
+<section class="wrap about" id="historia"><img class="logo-big" src="/img/logo.png" alt="Fil i Clau"><div><h2>${t('hist')}</h2><p class="script sub">${t('histsub')}</p>${[1,2,3,4,5].map(n=>`<p>${t('s'+n)}</p>`).join('')}<p><b>${t('s6')}</b></p></div></section>
+${hilo()}
+<section class="wrap whatw"><div class="what"><h2>${t('what')}</h2><p>${t('a0')}</p><p>${t('a0b')}</p></div><img class="octimg" src="/img/proceso.jpg" alt="Clavos e hilo sobre madera en la playa" loading="lazy"></section>
+${hilo()}
+<section class="wrap esencia"><h2>${t('ess')}</h2><div class="grid4">${[1,2,3,4].map(n=>`<div class="tc"><span class="ico">${ICON['v'+n]}</span><h3>${t('v'+n)}</h3><p>${t('v'+n+'t')}</p></div>`).join('')}</div></section>
+<section class="wrap"><h2 class="ctr">${t('how')}</h2><div class="flow">${[1,2,3,4].map(n=>`<div class="tc step"><span class="num">${n}</span><span class="ico">${ICON['h'+n]}</span><h3>${t('h'+n)}</h3><p>${t('h'+n+'t')}</p></div>`).join('')}</div></section>
+${hilo()}
+<section class="wrap"><h2 class="ctr">${t('colsh')}</h2><div class="cbtns">${Object.keys(CATS).map(c=>`<div class="cw"><a class="cbtn" href="/colecciones/${c}" style="--m:${CATS[c].m};--i:${CATS[c].i}"><span>${CATS[c][L]}</span><b>›</b></a><img class="cprev" src="${CAT.portadas[c]}" alt="" loading="lazy"></div>`).join('')}</div></section>
+${hilo()}
+<section class="wrap"><h2>${t('feat')}</h2><div class="car"><button class="arr" onclick="sl(-1)" aria-label="Anterior">‹</button><div class="track" id="trk">${slides()}</div><button class="arr r" onclick="sl(1)" aria-label="Siguiente">›</button></div></section>`;
+
+/* ---------- colecciones ---------- */
+const hero=c=>{const p=byId(CAT.principal[c]);return `<a class="feat" href="/producto/${p.id}" style="--m:${CATS[c].m};--i:${CATS[c].i}"><img src="${CAT.portadas[c]}" alt="${esc(pn(p))}"><div>${tag(c)}<h2>${esc(pn(p))}</h2><p>${t('from')} ${E(p.price)}</p>${c=='negocios'?`<p class="small">${t('logon')}</p>`:''}<span class="btn">${t('see')}</span></div></a>`};
+const rest=c=>{if(c=='negocios'){const p=byId(CAT.principal[c]);return `<div class="car"><button class="arr" onclick="sl(-1,'trk2')" aria-label="Anterior">‹</button><div class="track" id="trk2">${p.imgs.filter(i=>!/adriartico/.test(i)).map(i=>`<a class="sl logo" href="/producto/${p.id}"><img src="${i}" alt="${esc(pn(p))}" loading="lazy"></a>`).join('')}</div><button class="arr r" onclick="sl(1,'trk2')" aria-label="Siguiente">›</button></div>`}return `<div class="grid3">${P.filter(p=>p.cat==c&&p.id!=CAT.principal[c]).map(card).join('')}</div>`};
+const cols=c=>`<section class="wrap"><h1>${t('cols')}</h1><div class="tabs"><a href="/colecciones" class="all ${c?'':'on'}">${t('all')}</a></div><div class="tabs">${Object.keys(CATS).map(k=>`<a href="/colecciones/${k}" class="${c==k?'on':''}" style="--m:${CATS[k].m};--i:${CATS[k].i}">${CATS[k][L]}</a>`).join('')}</div>${CATS[c]?hero(c)+rest(c):`<div class="grid">${P.map(card).join('')}</div>`}</section>`;
+
+/* ---------- ficha de producto ---------- */
+const inp=(n,l,ty='text',req=1,extra='')=>`<label>${l}</label><input name="${n}" type="${ty}" ${req?'required':''} ${extra}>`;
+const woodsOf=p=>CAT.maderas.filter(w=>!p.maderas||p.maderas.includes(w.id));
+const woods=p=>`<div class="wd">${woodsOf(p).map((w,i)=>`<label class="w" style="--h:${w.h};--k:${w.k}"><input type="radio" name="madera" value="${w.id}" ${i?'':'checked'}><span>${w[L]}</span></label>`).join('')}</div>`;
+const fonts=()=>`<div class="fo-g">${CAT.fuentes.map((f,i)=>`<label class="fo" style="--f:${f.css}"><input type="radio" name="fuente" value="${f.id}" ${i?'':'checked'}><span class="fp">Claudia</span><small>${f[L]}</small></label>`).join('')}</div>`;
+const eucs=()=>`<div class="sw">${CAT.eucalipto.map((x,i)=>`<label class="dot r" style="--h:${x.h}" title="${x[L]}"><input type="radio" name="euc" value="${x.es}" required><span class="nm">${x[L]}</span></label>`).join('')}</div>`;
+const swatches=(g,list,hint)=>`<div class="sg" data-g="${g}"><div class="sw">${list.map(x=>`<button type="button" class="dot" style="--h:${x.h}" data-n="${x.es}" title="${x[L]}" aria-label="${x[L]}" aria-pressed="false" onclick="pick(this)"></button>`).join('')}</div><input type="hidden" name="${g}"><small class="cs" data-h="${hint}">${hint}</small></div>`;
+function pick(b){b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'));const g=b.closest('.sg'),s=[...g.querySelectorAll('.dot.on')];g.querySelector('input').value=s.map(x=>x.dataset.n).join('|');g.querySelector('.cs').textContent=s.length?s.map(x=>x.title).join(', '):g.querySelector('.cs').dataset.h}
+const minDate=()=>{const d=new Date();d.setDate(d.getDate()+cfg().minDias+1);return d.toLocaleDateString('sv-SE')};
+const product=id=>{const p=byId(id);if(!p)return `<section class="wrap"><h1>${t('nf')}</h1><a class="btn" href="/colecciones">${t('cols')}</a></section>`;cur={p};
+const szs=sizesOf(p);
+return `<section class="wrap prod"><div><div class="bigbox"><img id="big" src="${p.imgs[0]}" alt="${esc(pn(p))}"></div>${p.imgs.length>1?`<div class="thumbs">${p.imgs.map(i=>`<img src="${i}" alt="" onclick="document.getElementById('big').src='${i}'">`).join('')}</div>`:''}</div>
+<form id="f">${tag(p.cat)}<h1>${esc(pn(p))}</h1><p><b id="pr"></b></p>${p.info?`<p class="note">${esc(p.info[L])}</p>`:''}
+<label>${t('size')}</label>${szs.length>1?`<select name="tamano" id="sz">${szs.map((s,i)=>`<option value="${i}">${slabel(s)}${s.add?' (+'+E(s.add)+')':''}</option>`).join('')}</select>`:`<input type="hidden" name="tamano" id="sz" value="0"><p class="one">${slabel(szs[0])}</p>`}
+<label>${t('wood')}</label>${woods(p)}
+${p.led=='opt'?`<label class="chk"><input type="checkbox" name="led" id="led"> ${t('led')} (+${E(cfg().led)})</label>`:''}${p.led=='inc'?`<p>${t('ledi')}</p>`:''}
+${p.flores?`<label>${t('euc')}</label>${eucs()}<label>${t('flo')}</label>${swatches('flores',CAT.flores,t('cpick'))}`:''}
+${p.name?`${inp('nombre',t('nm'),'text',1,'maxlength="40" id="nom" autocomplete="off"')}<label>${t('font')}</label>${fonts()}`:''}
+${p.detalle?`<label>${t('dt')}</label><input name="detalle" required maxlength="80"><small class="hint">${t('dtn')}</small>`:''}
+<label>${t('colors')}</label>${swatches('colores',CAT.colores,t('cpick'))}
+<label>${t('date')}</label><input name="fecha" type="date" min="${minDate()}"><small class="hint">${t('datemin')}</small>
+${p.cat=='negocios'?`<p class="note">${t('logon')} <a href="/contacto?asunto=${encodeURIComponent('Logo personalizado')}">${t('logol')}</a></p>`:''}
+<p><small>${t('ps')}</small></p><p><button class="btn" id="sb">${t('add')}</button></p></form></section>`};
+function calc(){if(!$('#sz'))return;const p=cur.p,v=+$('#sz').value;$('#pr').textContent=E(p.price+sizesOf(p)[v].add+($('#led')&&$('#led').checked?cfg().led:0))}
+function bindP(){const f=$('#f');if(!f)return;f.oninput=e=>{calc();if(e.target.id=='nom'){const v=e.target.value.trim()||'Claudia';f.querySelectorAll('.fp').forEach(x=>x.textContent=v)}};calc();
+f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f)),split=s=>s?s.split('|'):[];
+CART.push({id:cur.p.id,s:+d.tamano,led:!!d.led,wood:d.madera,nombre:d.nombre||'',detalle:d.detalle||'',font:d.fuente||'',euc:d.euc||'',flores:split(d.flores),colores:split(d.colores),fecha:d.fecha||''});saveCart();go('/carrito')}}
+
+/* ---------- carrito ---------- */
+function det(it,lg=L){const p=byId(it.id),s=sizesOf(p)[it.s],w=CAT.maderas.find(x=>x.id==it.wood),f=CAT.fuentes.find(x=>x.id==it.font),o=[];
+o.push([t('size',lg),slabel(s,lg)],[t('wood',lg),w?w[lg]:'—']);
+if(p.led)o.push([t('ledl',lg),p.led=='inc'?t('inc',lg):it.led?t('yes',lg):t('no',lg)]);
+if(p.name)o.push([t('nm',lg),it.nombre],[t('font',lg),f?f[lg]:'—']);
+if(p.detalle)o.push([t('dt',lg),it.detalle]);
+if(p.flores)o.push([t('euc',lg),nameOf(CAT.eucalipto,it.euc,lg)],[t('flo',lg).replace(/ \(.*\)/,''),it.flores.length?it.flores.map(x=>nameOf(CAT.flores,x,lg)).join(', '):'—']);
+o.push([t('colors',lg),it.colores.length?it.colores.map(x=>nameOf(CAT.colores,x,lg)).join(', '):'—'],[t('date',lg).replace(/ \(.*\)/,'').replace('¿','').replace('?',''),it.fecha||'—']);return o}
+const cartItem=(it,i)=>{const p=byId(it.id);return `<div class="ci"><img src="${p.imgs[0]}" alt=""><div><h3>${esc(pn(p))}</h3><ul>${det(it).map(([k,v])=>`<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join('')}</ul><button type="button" class="lnk" onclick="rmItem(${i})">${t('rm')}</button></div><b class="cp">${E(unit(it))}</b></div>`};
+function rmItem(i){CART.splice(i,1);saveCart();route()}
+const cart=()=>!CART.length?`<section class="wrap"><h1>${t('cart')}</h1><p>${t('cempty')}</p><a class="btn" href="/colecciones">${t('cols')}</a></section>`:
+`<section class="wrap"><h1>${t('cart')}</h1><div class="cartgrid"><div class="items">${CART.map(cartItem).join('')}<p><a class="lnk" href="/colecciones">← ${t('keep')}</a></p></div>
+<form id="f2" class="cform"><h3>${t('you')}</h3><div class="dm"><label class="chk"><input type="radio" name="entrega" value="envio" ${PICK?'':'checked'}> ${t('dl')}</label><label class="chk"><input type="radio" name="entrega" value="recogida" ${PICK?'checked':''}> ${t('pk')}</label></div>${inp('cliente',t('name'))}<div class="f2"><div>${inp('email',t('email'),'email')}</div><div>${inp('telefono',t('phone'),'tel')}</div></div><div id="ad" ${PICK?'hidden':''}>${inp('direccion',t('addr'))}<div class="f2"><div>${inp('cp',t('cp'),'text',1,'inputmode="numeric" maxlength="5" pattern="[0-9]{5}" id="cp"')}</div><div>${inp('ciudad',t('city'))}</div></div></div><p class="hint" id="pkn" ${PICK?'':'hidden'}>${t('pkn')}</p>
+<label>${t('notes')}</label><textarea name="comentarios" rows="3"></textarea><input type="checkbox" name="botcheck" style="display:none">
+<div class="tot" id="tot"></div>
+<p class="err" id="ze" hidden>${t('zona')}</p><p><small>${t('ps')}</small></p>
+<label class="chk"><input type="checkbox" required> ${t('acc')}</label><p><button class="btn" id="pb">${t('send')}</button></p></form></div></section>`;
+const renderTot=()=>{$('#tot').innerHTML=`<div class="r"><span>${t('sub')}</span><span>${E(sumCart())}</span></div><div class="r"><span>${PICK?t('pk'):t('ship')}</span><span>${E(shipCart())}</span></div><div class="r big"><span>${t('total')}</span><b>${E(sumCart()+shipCart())}</b></div>`};
+function bindK(){const f=$('#f2');if(!f)return;const cp=$('#cp'),ze=$('#ze');renderTot();const setP=()=>{$('#ad').hidden=PICK;$('#pkn').hidden=!PICK;$('#ad').querySelectorAll('input').forEach(i=>i.required=!PICK);ze.hidden=true;renderTot()};setP();f.querySelectorAll('[name=entrega]').forEach(r=>r.onchange=()=>{PICK=r.value=='recogida'&&r.checked;setP()});cp.oninput=()=>{ze.hidden=cp.value.length<5||zoneOk(cp.value)};
+f.onsubmit=async e=>{e.preventDefault();if(!PICK&&!zoneOk(cp.value)){ze.hidden=false;cp.focus();return}
+const d=Object.fromEntries(new FormData(f)),no='FC-'+Date.now().toString(36).toUpperCase().slice(-6),b=$('#pb'),tot=sumCart()+shipCart();b.disabled=true;
+const lines=CART.map(it=>byId(it.id).es+' · '+det(it,'es').map(([k,v])=>k+': '+v).join(' · '));
+let url=null,code=0;
+try{const c=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:CART,envio:PICK?'recogida':'domicilio',cp:d.cp||'',email:d.email,pedido:no,detalles:lines,cli:{cliente:d.cliente,telefono:d.telefono,direccion:d.direccion,cp:d.cp,ciudad:d.ciudad,fecha:d.fecha,comentarios:d.comentarios}})});code=c.status;if(c.ok)url=(await c.json()).url}catch(x){}
+if(!url){alert(code==503?t('nopay'):code==400?t('zona'):t('err'));b.disabled=false;return}
+location.href=url}}
+const gracias=()=>{CART=[];saveCart();return `<section class="wrap"><div class="ok"><h1>${t('pokt')}</h1><p>${t('pokp')}</p></div></section>`};
+
+/* ---------- FAQ ---------- */
+let FAQ=null;
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const faqPage=()=>!FAQ?`<section class="wrap"><h1>${t('faqt')}</h1></section>`:`<section class="wrap faq"><h1>${t('faqt')}</h1>${FAQ.secciones.map(s=>`<div class="tc fs"><h2>${s[L]}</h2>${s.items.map(q=>`<details class="q"><summary>${esc(q.q[L])}</summary><div>${q.a[L].map(x=>`<p>${md(x)}</p>`).join('')}${q.tabla?`<details class="q sub"><summary>${t('tarifas')}</summary><table class="tbl">${FAQ.tarifas.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table></details>`:''}</div></details>`).join('')}</div>`).join('')}</section>`;
+function loadFaq(){if(FAQ||location.pathname.replace(/\/+$/,'')!='/faq')return;fetch('/faq.json').then(r=>r.json()).then(f=>{FAQ=f;if(location.pathname.replace(/\/+$/,'')=='/faq'){$('#app').innerHTML=faqPage()}})}
+
+/* ---------- legal ---------- */
+const LEG={aviso:['Aviso legal','Titular: PATRICIA FÁTIMA BAU DASÍ. NIF: 29221396B. Domicilio: CALLE DOÑA MARÍA DE MOLINA, 6A 41005. Correo: '+MAIL+'. Sitio web: filiclau.com. (Texto provisional: complétalo y revísalo.)'],priv:['Política de privacidad','Responsable: [TU NOMBRE]. Los datos del formulario se usan solo para gestionar tu pedido y contactar contigo. No se ceden a terceros salvo para el envío y los servicios que gestionan el pago y el formulario. Puedes ejercer tus derechos escribiendo a '+MAIL+'. (Texto provisional.)'],cond:['Condiciones de venta','Cada pieza se fabrica a mano y a medida. Plazo de elaboración: mínimo 15 días desde el encargo. El pago completo se hace online con tarjeta al hacer el pedido. Envío a la España peninsular (no a Canarias, Baleares, Ceuta ni Melilla). Por tratarse de productos personalizados no hay derecho de desistimiento. (Texto provisional: revísalo.)']};
+const legal=k=>{const x=LEG[k]||LEG.aviso;return `<section class="wrap"><h1>${x[0]}</h1><p>${x[1]}</p></section>`};
+
+/* ---------- contacto ---------- */
+const contact=()=>`<section class="wrap contact"><h1>${t('cth')}</h1><p class="cint">${t('ci')}</p><a class="igbig" href="${IG}" target="_blank" rel="noopener"><span class="igi">${IGI}</span><span class="igt"><b>@fil_i_clau</b><small>${t('igt')}</small></span></a><form id="cf" class="cform"><label>${t('cn')}</label><input name="nombre" required><label>${t('ce')}</label><input name="email" type="email" required><label>${t('cs')}</label><input name="asunto" required value="${esc(new URLSearchParams(location.search).get('asunto')||'')}"><label>${t('cm')}</label><textarea name="mensaje" rows="5" required></textarea><input type="checkbox" name="botcheck" style="display:none"><p><button class="btn" id="cb">${t('cgo')}</button></p></form></section>`;
+function bindC(){const f=$('#cf');if(!f)return;f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f)),b=$('#cb');b.disabled=true;try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({access_key:KEY,subject:'Contacto web: '+d.asunto,from_name:'Web Fil i Clau',name:d.nombre,email:d.email,asunto:d.asunto,mensaje:d.mensaje,botcheck:d.botcheck})});if(!(await r.json()).success)throw 0;f.outerHTML=`<div class="ok"><p><b>${t('cok')}</b></p></div>`}catch(x){alert(t('cerr'));b.disabled=false}}}
+
+/* ---------- router ---------- */
+function route(){if(!CAT)return;const h=location.pathname.replace(/^\/+|\/+$/g,'').split('/'),a=h[0];
+const page=a=='colecciones'?cols(h[1]):a=='producto'?product(h[1]):a=='contacto'?contact():a=='carrito'?cart():a=='gracias'?gracias():a=='faq'?faqPage():a=='legal'?legal(h[1]):a==''?home():`<section class="wrap"><h1>${t('nf')}</h1><a class="btn" href="/">${t('home')}</a></section>`;
+$('#app').innerHTML=page;
+const on=k=>a==k||(k=='home'&&a=='')?'on':'';
+$('#top').innerHTML=`<a href="/"><img src="/img/logo-horizontal.png" alt="Fil i Clau"></a><nav><a class="${on('home')}" href="/">${t('home')}</a><a class="${on('colecciones')}" href="/colecciones">${t('cols')}</a><a class="${on('faq')}" href="/faq">${t('faq')}</a><a class="${on('contacto')}" href="/contacto">${t('contact')}</a><a class="cartl ${on('carrito')}" href="/carrito" aria-label="${t('cart')}">${CARTI}${CART.length?`<span class="cnt">${CART.length}</span>`:''}</a><button onclick="setLang()">${L=='es'?'VAL':'ES'}</button></nav>`;
+$('#foot').innerHTML=`<p class="hecho">${t('rights')}</p><p><a href="${IG}" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:${MAIL}">${MAIL}</a></p><p><a href="/legal/aviso">${t('aviso')}</a><a href="/legal/priv">${t('priv')}</a><a href="/legal/cond">${t('cond')}</a></p><p>© Fil i Clau</p><img class="flogo" src="/img/logo-pie.png" alt="Fil i Clau" width="150" height="150" loading="lazy">`;
+const pr=a=='producto'?byId(h[1]):null;document.title=pr?pn(pr)+' · Fil i Clau':a=='colecciones'&&CATS[h[1]]?CATS[h[1]][L]+' · Fil i Clau':a=='faq'?t('faqt')+' · Fil i Clau':'Fil i Clau · Arte en hilo y madera';
+document.documentElement.lang=L=='es'?'es':'ca-valencia';
+if(!location.hash)scrollTo(0,0);bindP();bindK();bindC();startHero();loadFaq()}
+function setLang(){L=L=='es'?'va':'es';try{localStorage.setItem('lang',L)}catch(e){}route()}
+
+fetch('/catalogo.json').then(r=>r.json()).then(c=>{CAT=c;P=c.productos;CATS=c.colecciones;CAT.colores=c.colores.map(([es,va,h])=>({es,va,h}));CART=CART.filter(i=>byId(i.id)&&sizesOf(byId(i.id))[i.s]);route()}).catch(()=>{$('#app').innerHTML='<section class="wrap"><p>No se ha podido cargar la web. Recarga la página.</p></section>'});
