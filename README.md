@@ -1,10 +1,22 @@
 # Fil i Clau
 
-Web estática (carpeta `public`) + un pequeño worker (`src/worker.js`) que crea el pago con tarjeta en Stripe.
+Web estática (`public/`) + un Worker de Cloudflare (`src/worker.js`) que crea el pago con tarjeta (Stripe), genera el sitemap y añade título/descripción/datos estructurados para Google.
+
+## Qué se edita y dónde
+- **`public/catalogo.json`**: productos, precios (`price` + `add` del tamaño), tamaños, maderas, flores, tipografías, LED (`config.led`), mínimo de días y códigos postales excluidos. El servidor usa este mismo archivo para calcular lo que se cobra.
+- **Envío**: `envio.por_tamano` (clave = tamaño, p. ej. `"40x50"`, `"Ø40"`, `"50-60"`; valor en €). Si un tamaño no está, se usa `config.envioBase`. Con varios cuadros se cobra el envío más caro (provisional).
+- `public/app.js` (textos ES/VA y lógica), `public/style.css`.
 
 ## Activar el pago con tarjeta
-1. Crea una cuenta en https://stripe.com y activa los pagos (datos de tu actividad y cuenta bancaria).
-2. En Stripe: Developers → API keys → copia la **Secret key** (`sk_live_...`; para probar, `sk_test_...`).
-3. En Cloudflare: tu proyecto → Settings → Variables and Secrets → Add → tipo **Secret**, nombre `STRIPE_SECRET_KEY`, pega la clave. Guarda y vuelve a desplegar.
+1. Cuenta en https://stripe.com con pagos activados. Para probar usa la clave `sk_test_...`.
+2. Cloudflare → tu proyecto → Settings → Variables and Secrets → Secret `STRIPE_SECRET_KEY`. Vuelve a desplegar.
+Sin esa clave, al pagar sale un aviso de que el pago no está disponible (ya no hay transferencia).
 
-Mientras no esté configurado, la web sigue funcionando: el pedido llega por correo y se muestran los datos de transferencia.
+## URLs reales y SEO
+La web usa direcciones como `/producto/cometa` y `/colecciones/hogar`. Los enlaces antiguos con `#` redirigen solos. `sitemap.xml` se genera solo; `robots.txt` apunta a él. Tras publicar, da de alta el sitio en Google Search Console y envía `https://www.filiclau.com/sitemap.xml`.
+
+## Pendiente
+Correo del pedido solo tras el pago confirmado (webhook de Stripe + Resend), fotos del proceso, textos legales definitivos, FAQ, tarifas de envío por tamaño y alojar Josefin Sans y Dancing Script en la web (hoy vienen de Google Fonts).
+
+## Licencias de tipografías
+Alkalami: OFL (incluida). Howell y Hibernate: comprueba que su licencia permite uso comercial en web; el pack "Howell Rode" indica que el uso comercial requiere compra.
