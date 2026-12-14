@@ -1,7 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /api/
-Disallow: /carrito
-Disallow: /gracias
-
-Sitemap: https://www.filiclau.com/sitemap.xml
