@@ -16,9 +16,9 @@
  },
  "colecciones": {
   "infantil": {
-   "c": "#087F68",
-   "bg": "#DDF3EE",
-   "m": "#0AAA8B",
+   "c": "#52AB93",
+   "bg": "#E3F1EC",
+   "m": "#52AB93",
    "i": "#fff",
    "es": "Infantil",
    "va": "Infantil"
@@ -778,7 +778,11 @@
     "/img/bolas-navidad-colores-4.jpg",
     "/img/bolas-navidad-colores-5.jpg"
    ],
-   "sizes": "bola"
+   "sizes": "bola",
+   "disenos": [
+    {"id": "cuadrados", "es": "Cuadrados", "va": "Quadrats"},
+    {"id": "ondas", "es": "Ondas", "va": "Ones"}
+   ]
   },
   {
    "id": "bolas-navidad-pintadas",

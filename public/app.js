@@ -13,7 +13,7 @@ s4:'Fil i Clau significa «hilo y clavo» en valenciano. Un nombre que guarda un
 s5:'Hoy, cada creación conserva esa misma esencia: el cariño por lo hecho a mano, la atención a los pequeños detalles y la ilusión de transformar una idea en algo que perdure.',
 s6:'Porque detrás de cada hilo hay una historia que merece ser contada.',
 ess:'Nuestra esencia',v1:'Artesanía',v1t:'El valor del tiempo y los pequeños detalles.',v2:'Conexión',v2t:'Hilos que unen personas, emociones y recuerdos.',v3:'Singularidad',v3t:'Creaciones únicas, porque cada historia también lo es.',v4:'Alegría',v4t:'Color, creatividad y emoción en cada pieza.',
-size:'Tamaño',sP:'Pequeño',sM:'Mediano',sG:'Grande',sXG:'Muy grande',led:'Añadir luz LED',ledi:'Incluye luz LED',ledl:'Luz LED',wood:'Tipo de madera',
+size:'Tamaño',sP:'Pequeño',sM:'Mediano',sG:'Grande',sXG:'Muy grande',led:'Añadir luz LED',ledi:'Incluye luz LED',ledl:'Luz LED',wood:'Tipo de madera',design:'Diseño',
 nm:'Nombre que quieres que aparezca',dt:'¿Qué detalle te gustaría que apareciera?',dtn:'Se elegirá un diseño del detalle que sea gráficamente sencillo para garantizar un buen resultado en la técnica de hilorama.',font:'Tipografía',
 euc:'Eucalipto preservado',flo:'Flores preservadas (elige las que quieras)',colors:'Colores del hilo',date:'¿Para cuándo lo necesitas? (opcional)',datemin:'Mínimo 15 días de elaboración desde el encargo.',
 logon:'¿Tienes ya tu logo? Envíanoslo desde Contacto.',logol:'Enviar mi logo',
@@ -37,7 +37,7 @@ s4:'Fil i Clau vol dir «hilo y clavo» en valencià. Un nom que guarda un signi
 s5:'Hui, cada creació conserva eixa mateixa essència: l’afecte pel fet a mà, l’atenció als xicotets detalls i la il·lusió de transformar una idea en alguna cosa que perdure.',
 s6:'Perquè darrere de cada fil hi ha una història que mereix ser contada.',
 ess:'La nostra essència',v1:'Artesania',v1t:'El valor del temps i els xicotets detalls.',v2:'Connexió',v2t:'Fils que uneixen persones, emocions i records.',v3:'Singularitat',v3t:'Creacions úniques, perquè cada història també ho és.',v4:'Alegria',v4t:'Color, creativitat i emoció en cada peça.',
-size:'Mida',sP:'Xicoteta',sM:'Mitjana',sG:'Gran',sXG:'Molt gran',led:'Afegir llum LED',ledi:'Inclou llum LED',ledl:'Llum LED',wood:'Tipus de fusta',
+size:'Mida',sP:'Xicoteta',sM:'Mitjana',sG:'Gran',sXG:'Molt gran',led:'Afegir llum LED',ledi:'Inclou llum LED',ledl:'Llum LED',wood:'Tipus de fusta',design:'Disseny',
 nm:'Nom que vols que aparega',dt:'Quin detall t’agradaria que isquera?',dtn:'Es triarà un disseny del detall que siga gràficament senzill per a garantir un bon resultat en la tècnica del hilorama.',font:'Tipografia',
 euc:'Eucaliptus preservat',flo:'Flors preservades (tria les que vulgues)',colors:'Colors del fil',date:'Per a quan el necessites? (opcional)',datemin:'Mínim 15 dies d’elaboració des de l’encàrrec.',
 logon:'Ja tens el teu logo? Envia’ns-el des de Contacte.',logol:'Enviar el meu logo',
@@ -96,7 +96,8 @@ const card=p=>`<a class="card" href="/producto/${p.id}"><img src="${p.imgs[0]}" 
 const slides=()=>P.flatMap(p=>(p.cat=='negocios'?p.imgs:[p.imgs[0]]).filter(i=>!/-[23]\.\w+$/.test(i)).map(i=>`<a class="sl" href="/producto/${p.id}"><img src="${i}" alt="${esc(pn(p))}" loading="lazy"><span>${esc(pn(p))}</span></a>`)).join('');
 function sl(d,id='trk'){const k=document.getElementById(id);k.scrollBy({left:d*k.clientWidth*.8,behavior:'smooth'})}
 /* título de sección: pregunta -> hilo y título centrado debajo; si no lo es -> título sobre el hilo, entre los clavos */
-const ttl=k=>{const s=t(k);return /\?\s*$/.test(s)?`${hilo()}<h2 class="ctr qt">${s}</h2>`:`<div class="hilo on"><i></i><h2>${s}</h2><i></i></div>`};
+const qs=s=>s.replace(/^¿/,'<span class="qm o">¿</span>').replace(/\?\s*$/,'<span class="qm c">?</span>');
+const ttl=k=>{const s=t(k);return /\?\s*$/.test(s)?`<div class="qhead"><i class="ql"></i><h2>${qs(s)}</h2><i class="qr"></i></div>`:`<div class="hilo on"><i></i><h2>${s}</h2><i></i></div>`};
 const hilo=()=>`<div class="hilo" aria-hidden="true"><i></i><i></i></div>`;
 const ALLI=()=>{const s=new Set(),o=[];P.forEach(p=>p.imgs.forEach(i=>{if(!s.has(i)){s.add(i);o.push([i,p.id])}}));return o};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -129,6 +130,7 @@ const cols=c=>`<section class="wrap"><h1>${t('cols')}</h1><div class="tabs"><a h
 const inp=(n,l,ty='text',req=1,extra='')=>`<label>${l}</label><input name="${n}" type="${ty}" ${req?'required':''} ${extra}>`;
 const woodsOf=p=>CAT.maderas.filter(w=>!p.maderas||p.maderas.includes(w.id));
 const woods=p=>`<div class="wd">${woodsOf(p).map((w,i)=>`<label class="w" style="--h:${w.h};--k:${w.k}"><input type="radio" name="madera" value="${w.id}" ${i?'':'checked'}><span>${w[L]}${w.add?' (+'+E(w.add)+')':''}</span></label>`).join('')}</div>`;
+const designs=p=>`<div class="wd">${p.disenos.map((d,i)=>`<label class="w" style="--h:#fff;--k:#3E3E3D"><input type="radio" name="diseno" value="${d.id}" ${i?'':'checked'}><span>${d[L]}</span></label>`).join('')}</div>`;
 const SWF={Infantil:'Manuscrita',Manuscrita:'Infantil'},fcss=f=>(CAT.fuentes.find(g=>g.es==SWF[f.es])||f).css;
 const fonts=()=>`<div class="fo-g">${CAT.fuentes.map((f,i)=>`<label class="fo" style="--f:${fcss(f)}"><input type="radio" name="fuente" value="${f.id}" ${i?'':'checked'}><span class="fp">Claudia</span><small>${f[L]}</small></label>`).join('')}</div>`;
 const swatches=(g,list,hint,one)=>`<div class="sg" data-g="${g}" ${one?'data-one="1"':''}><div class="sw">${list.map(x=>`<button type="button" class="dot" style="--h:${x.h}" data-n="${x.es}" title="${x[L]}" aria-label="${x[L]}" aria-pressed="false" onclick="pick(this)"></button>`).join('')}</div><input type="hidden" name="${g}"><small class="cs" data-h="${hint}">${hint}</small></div>`;
@@ -140,6 +142,7 @@ return `<section class="wrap prod"><div><div class="bigbox"><img id="big" src="$
 <form id="f">${tag(p.cat)}<h1>${esc(pn(p))}</h1><p><b id="pr"></b></p>${p.info?`<p class="note">${esc(p.info[L])}</p>`:''}
 <label>${t('size')}</label>${szs.length>1?`<select name="tamano" id="sz">${szs.map((s,i)=>`<option value="${i}">${slabel(s)}${s.add?' (+'+E(s.add)+')':''}</option>`).join('')}</select>`:`<input type="hidden" name="tamano" id="sz" value="0"><p class="one">${slabel(szs[0])}</p>`}
 <label>${t('wood')}</label>${woods(p)}
+${p.disenos?`<label>${t('design')}</label>${designs(p)}`:''}
 ${p.led=='opt'?`<label class="chk"><input type="checkbox" name="led" id="led"> ${t('led')} (+${E(cfg().led)})</label>`:''}${p.led=='inc'?`<p>${t('ledi')}</p>`:''}
 ${p.flores?`<p class="one"><b>${t('euc')}</b></p><label>${t('flo')}</label>${swatches('flores',CAT.flores,t('cpick'))}`:''}
 ${p.name?`${inp('nombre',t('nm'),'text',1,'maxlength="40" id="nom" autocomplete="off"')}<label>${t('font')}</label>${fonts()}`:''}
@@ -152,11 +155,12 @@ ${p.cat=='negocios'?`<p class="note">${t('logon')} <a href="/contacto?asunto=${e
 function calc(){if(!$('#sz'))return;const p=cur.p,v=+$('#sz').value,wr=document.querySelector('input[name=madera]:checked');$('#pr').textContent=E(p.price+sizesOf(p)[v].add+wAdd(p,wr&&wr.value)+($('#led')&&$('#led').checked?cfg().led:0))}
 function bindP(){const f=$('#f');if(!f)return;f.oninput=e=>{calc();if(e.target.id=='nom'){const v=e.target.value.trim()||'Claudia';f.querySelectorAll('.fp').forEach(x=>x.textContent=v)}};calc();
 f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f)),split=s=>s?s.split('|'):[];
-CART.push({id:cur.p.id,s:+d.tamano,led:!!d.led,wood:d.madera,nombre:d.nombre||'',detalle:d.detalle||'',font:d.fuente||'',euc:d.euc||'',flores:split(d.flores),colores:split(d.colores),fondo:d.fondo||'',fecha:d.fecha||''});saveCart();go('/carrito')}}
+CART.push({id:cur.p.id,s:+d.tamano,led:!!d.led,wood:d.madera,diseno:d.diseno||'',nombre:d.nombre||'',detalle:d.detalle||'',font:d.fuente||'',euc:d.euc||'',flores:split(d.flores),colores:split(d.colores),fondo:d.fondo||'',fecha:d.fecha||''});saveCart();go('/carrito')}}
 
 /* ---------- carrito ---------- */
 function det(it,lg=L){const p=byId(it.id),s=sizesOf(p)[it.s],w=CAT.maderas.find(x=>x.id==it.wood),f=CAT.fuentes.find(x=>x.id==it.font),o=[];
 o.push([t('size',lg),slabel(s,lg)],[t('wood',lg),w?w[lg]+(wAdd(p,w.id)?' (+'+E(wAdd(p,w.id))+')':''):'—']);
+if(p.disenos){const dd=p.disenos.find(x=>x.id==it.diseno);o.push([t('design',lg),dd?dd[lg]:'—'])}
 if(p.led)o.push([t('ledl',lg),p.led=='inc'?t('inc',lg):it.led?t('yes',lg):t('no',lg)]);
 if(p.name)o.push([t('nm',lg),it.nombre],[t('font',lg),f?f[lg]:'—']);
 if(p.detalle)o.push([t('dt',lg),it.detalle]);
