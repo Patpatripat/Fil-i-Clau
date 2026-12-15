@@ -898,6 +898,17 @@
    "sizes": "std"
   },
   {
+   "id": "icono-rocio-relleno",
+   "cat": "tradicion",
+   "es": "Icono Virgen del Rocío rellena",
+   "va": "Icona Mare de Déu del Rocío",
+   "price": 45,
+   "imgs": [
+    "/img/icono-rocio-relleno-1.jpg"
+   ],
+   "sizes": "std"
+  },
+  {
    "id": "esperanza-triana",
    "cat": "tradicion",
    "es": "Esperanza de Triana",
