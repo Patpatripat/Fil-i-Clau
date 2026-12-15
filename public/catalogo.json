@@ -340,16 +340,16 @@
    "css": "'Josefin Sans',sans-serif"
   },
   {
-   "id": "sacramento",
+   "id": "stylescript",
    "es": "Manuscrita",
    "va": "Manuscrita",
-   "css": "'Sacramento',cursive"
+   "css": "'Style Script',cursive"
   },
   {
-   "id": "pacifico",
+   "id": "sacramento",
    "es": "Infantil",
    "va": "Infantil",
-   "css": "'Pacifico',cursive"
+   "css": "'Sacramento',cursive"
   },
   {
    "id": "alkalami",
