@@ -7,6 +7,9 @@ Web estática (`public/`) + un Worker de Cloudflare (`src/worker.js`) que crea e
 - **Envío**: `envio.por_tamano` (clave = tamaño, p. ej. `"40x50"`, `"Ø40"`; valor en €). Hay también recogida gratuita en Sevilla.
 - `public/app.js` (textos ES/VA y lógica), `public/style.css`.
 
+## Especial Navidad (dentro de Hogar)
+Para que un producto salga en la caja blanca «Especial Navidad» de la colección Hogar, ponle `"cat": "hogar"` y `"nav": 1` en `catalogo.json`. Si no hay ninguno, la caja no se muestra.
+
 ## Activar el pago con tarjeta
 1. Cuenta en https://stripe.com con pagos activados. Para probar usa la clave `sk_test_...`.
 2. Cloudflare → tu proyecto → Settings → Variables and Secrets → Secret `STRIPE_SECRET_KEY`. Vuelve a desplegar.

@@ -17,7 +17,8 @@ const zoneOk=cp=>/^\d{5}$/.test(cp)&&!CAT.config.cpExcluidos.includes(cp.slice(0
 function priceItem(it){
   const p=CAT.productos.find(x=>x.id===it?.id);if(!p)return null;
   const s=CAT.tamanos[p.sizes][Number(it.s)];if(!s)return null;
-  const eur=p.price+s.add+(it.led&&p.led==='opt'?CAT.config.led:0);
+  const w=CAT.maderas.find(x=>x.id===it.wood),wadd=w&&(!p.maderas||p.maderas.includes(w.id))?(w.add||0):0;
+  const eur=p.price+s.add+wadd+(it.led&&p.led==='opt'?CAT.config.led:0);
   const sh=CAT.envio.por_tamano[skey(s)];
   return{p,s,cents:Math.round(eur*100),ship:typeof sh==='number'?sh:CAT.config.envioBase};
 }
