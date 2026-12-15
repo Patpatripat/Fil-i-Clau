@@ -11,7 +11,7 @@
    "52"
   ],
   "minPedido": 10,
-  "nota": "Precio final = price + add del tamaño (+ LED). Envío de varios cuadros: tarifa del mayor + envioExtra.",
+  "nota": "Precio final = price + add del tamaño + add de la madera (+ LED). Envío de varios cuadros: tarifa del mayor + envioExtra.",
   "envioExtra": 2
  },
  "colecciones": {
@@ -211,24 +211,27 @@
  "maderas": [
   {
    "id": "pino",
-   "es": "Pino natural",
-   "va": "Pi natural",
+   "es": "Natural",
+   "va": "Natural",
    "h": "#E6C58F",
-   "k": "#3E3E3D"
+   "k": "#3E3E3D",
+   "add": 0
   },
   {
    "id": "roble",
    "es": "Roble claro",
    "va": "Roure clar",
    "h": "#A8845C",
-   "k": "#3E3E3D"
+   "k": "#3E3E3D",
+   "add": 2
   },
   {
    "id": "nogal",
    "es": "Nogal",
    "va": "Noguera",
    "h": "#6B4429",
-   "k": "#FFFFFF"
+   "k": "#FFFFFF",
+   "add": 4
   }
  ],
  "eucalipto": [
@@ -469,7 +472,7 @@
    "cat": "infantil",
    "es": "Nombre + detalle",
    "va": "Nom + detall",
-   "price": 39,
+   "price": 38,
    "name": 1,
    "detalle": 1,
    "imgs": [
@@ -482,7 +485,7 @@
    "cat": "infantil",
    "es": "Elefante con globos",
    "va": "Elefant amb globus",
-   "price": 42,
+   "price": 48,
    "name": 1,
    "imgs": [
     "/img/elefante-globos-1.jpg",
@@ -541,9 +544,9 @@
    "cat": "infantil",
    "es": "Estrella con luz LED",
    "va": "Estrella amb llum LED",
-   "price": 38,
+   "price": 35,
    "name": 1,
-   "led": "inc",
+   "led": "opt",
    "imgs": [
     "/img/estrella-led-1.jpg",
     "/img/estrella-led-2.jpg"
@@ -652,7 +655,7 @@
    "cat": "hogar",
    "es": "Tejado cuelgallaves pareja",
    "va": "Teulada penjaclaus parella",
-   "price": 42,
+   "price": 40,
    "name": 1,
    "imgs": [
     "/img/tejado-cuelgallaves-1.jpg"
@@ -664,7 +667,7 @@
    "cat": "hogar",
    "es": "Iniciales pareja",
    "va": "Inicials parella",
-   "price": 44,
+   "price": 42,
    "name": 1,
    "imgs": [
     "/img/iniciales-pareja-1.jpg"
@@ -676,7 +679,7 @@
    "cat": "hogar",
    "es": "Árbol en negativo",
    "va": "Arbre en negatiu",
-   "price": 46,
+   "price": 47,
    "imgs": [
     "/img/arbol-negativo-1.jpg"
    ],
@@ -687,7 +690,7 @@
    "cat": "hogar",
    "es": "HOME cuelgafotos",
    "va": "HOME penjafotos",
-   "price": 45,
+   "price": 43,
    "imgs": [
     "/img/home-cuelgafotos-1.jpg",
     "/img/home-cuelgafotos-2.jpg"
@@ -699,7 +702,7 @@
    "cat": "hogar",
    "es": "Mapamundi",
    "va": "Mapamundi",
-   "price": 57,
+   "price": 55,
    "sizes": "mapa",
    "imgs": [
     "/img/mapamundi-1.jpg",
@@ -720,14 +723,15 @@
     "/img/arbol-navidad-flecos-2.jpg",
     "/img/arbol-navidad-flecos-3.jpg"
    ],
-   "sizes": "tall"
+   "sizes": "tall",
+   "nav": 1
   },
   {
    "id": "corona-iniciales",
    "cat": "hogar",
    "es": "Corona de flores con iniciales",
    "va": "Corona de flors amb inicials",
-   "price": 48,
+   "price": 49,
    "name": 1,
    "sizes": "redondo",
    "maderas": [
@@ -745,7 +749,7 @@
    "cat": "hogar",
    "es": "Geométrico de colores",
    "va": "Geomètric de colors",
-   "price": 45,
+   "price": 38,
    "imgs": [
     "/img/geometrico-1.jpg"
    ],
@@ -756,7 +760,7 @@
    "cat": "tradicion",
    "es": "Virgen del Rocío",
    "va": "Mare de Déu del Rocío",
-   "price": 47,
+   "price": 52,
    "imgs": [
     "/img/virgen-rocio-1.jpg"
    ],
@@ -778,7 +782,7 @@
    "cat": "tradicion",
    "es": "Esperanza de Triana",
    "va": "Esperança de Triana",
-   "price": 47,
+   "price": 52,
    "imgs": [
     "/img/esperanza-triana-1.jpg"
    ],
@@ -789,7 +793,7 @@
    "cat": "tradicion",
    "es": "Macarena",
    "va": "Macarena",
-   "price": 47,
+   "price": 52,
    "imgs": [
     "/img/macarena-1.jpg"
    ],
