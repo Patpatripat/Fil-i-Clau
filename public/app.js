@@ -3,8 +3,8 @@
 const KEY='f7bdba79-f66e-4777-8c2a-1d479ec1b21b',MAIL='contact@filiclau.com',IG='https://www.instagram.com/fil_i_clau/';
 
 const T={es:{home:'Inicio',cols:'Colecciones',contact:'Contacto',cart:'Carrito',colsh:'Nuestras colecciones',nav:'Especial Navidad',tag:'Hilos que conectan',hero_t:'Arte en hilorama hecho a mano',hero_s:'Cuadros personalizados para llenar rincones especiales.',hero_b:'Ver colecciones',feat:'Piezas destacadas',all:'Todas',from:'Desde',
-how:'Cómo funciona',h1:'Elige tu diseño',h1t:'Busca en las colecciones el cuadro que te guste.',h2:'Personalízalo',h2t:'Elige tamaño, nombre, colores y extras.',h3:'Pago online',h3t:'Pago seguro al hacer el pedido, sin dar datos bancarios.',h4:'Recíbelo hecho a mano',h4t:'Tardamos 15 días como mínimo, según la pieza.',
-what:'¿Qué es el hilorama?',faq:'FAQ',faqt:'Preguntas frecuentes',tarifas:'Consultar tarifas de envío',a0:'El hilorama es una técnica basada en el hilado de lana o hilo entre clavos colocados siguiendo una forma concreta para trazar un diseño concreto. En inglés se conoce como «string art».',a0b:'Cada cuadro se hace a mano, uno a uno, y se personaliza para ti.',abm:'Conoce nuestra historia',
+how:'¿Cómo funciona?',h1:'Elige tu diseño',h1t:'Busca en las colecciones el cuadro que te guste.',h2:'Personalízalo',h2t:'Elige tamaño, nombre, colores y extras.',h3:'Pago online',h3t:'Pago seguro al hacer el pedido, sin dar datos bancarios.',h4:'Recíbelo hecho a mano',h4t:'Tardamos 15 días como mínimo, según la pieza.',
+fondo:'Color del cuadrado de fondo',fondoh:'Toca el color que prefieras',what:'¿Qué es el hilorama?',faq:'FAQ',faqt:'Preguntas frecuentes',tarifas:'Consultar tarifas de envío',a0:'El hilorama es una técnica basada en el hilado de lana o hilo entre clavos colocados siguiendo una forma concreta para trazar un diseño concreto. En inglés se conoce como «string art».',a0b:'Cada cuadro se hace a mano, uno a uno, y se personaliza para ti.',abm:'Conoce nuestra historia',
 hist:'Nuestra historia',histsub:'Hilos que cuentan historias',
 s1:'Fil i Clau nace de una pasión que, casi sin darme cuenta, se convirtió en una forma de crear, expresar y conectar con las personas que más quiero.',
 s2:'Todo empezó con un cuadro para decorar mi propia casa. Sin conocer previamente la técnica, pero con curiosidad y muchas ganas de experimentar, descubrí el hilorama, también conocido como string art: una técnica artesanal que transforma hilos y clavos en diseños llenos de vida.',
@@ -27,8 +27,8 @@ cth:'Contacto',ci:'¿Tienes una idea, una duda o quieres un diseño a tu medida?
 aviso:'Aviso legal',priv:'Privacidad',cond:'Condiciones de venta',rights:'Hecho a mano y con detalle',ps:'Cada pieza se fabrica a medida: no admite devolución por desistimiento.',yes:'Sí',no:'No',inc:'Incluida',
 nf:'Esta página no existe.'},
 va:{home:'Inici',cols:'Col·leccions',contact:'Contacte',cart:'Carret',colsh:'Les nostres col·leccions',nav:'Especial Nadal',tag:'Fils que connecten',hero_t:'Art en hilorama fet a mà',hero_s:'Quadres personalitzats per a omplir racons especials.',hero_b:'Veure col·leccions',feat:'Peces destacades',all:'Totes',from:'Des de',
-how:'Com funciona',h1:'Tria el teu disseny',h1t:'Busca a les col·leccions el quadre que t’agrade.',h2:'Personalitza’l',h2t:'Tria mida, nom, colors i extres.',h3:'Pagament en línia',h3t:'Pagament segur en fer la comanda, sense donar dades bancàries.',h4:'Rep-lo fet a mà',h4t:'Tardem 15 dies com a mínim, segons la peça.',
-what:'Què és el hilorama?',faq:'FAQ',faqt:'Preguntes freqüents',tarifas:'Consultar tarifes d’enviament',a0:'El hilorama és una tècnica basada en el filat de llana o fil entre claus col·locats seguint una forma concreta per a traçar un disseny concret. En anglés es coneix com a «string art».',a0b:'Cada quadre es fa a mà, un a un, i es personalitza per a tu.',abm:'Coneix la nostra història',
+how:'Com funciona?',h1:'Tria el teu disseny',h1t:'Busca a les col·leccions el quadre que t’agrade.',h2:'Personalitza’l',h2t:'Tria mida, nom, colors i extres.',h3:'Pagament en línia',h3t:'Pagament segur en fer la comanda, sense donar dades bancàries.',h4:'Rep-lo fet a mà',h4t:'Tardem 15 dies com a mínim, segons la peça.',
+fondo:'Color del quadrat de fons',fondoh:'Toca el color que prefereixes',what:'Què és el hilorama?',faq:'FAQ',faqt:'Preguntes freqüents',tarifas:'Consultar tarifes d’enviament',a0:'El hilorama és una tècnica basada en el filat de llana o fil entre claus col·locats seguint una forma concreta per a traçar un disseny concret. En anglés es coneix com a «string art».',a0b:'Cada quadre es fa a mà, un a un, i es personalitza per a tu.',abm:'Coneix la nostra història',
 hist:'La nostra història',histsub:'Fils que conten històries',
 s1:'Fil i Clau naix d’una passió que, quasi sense adonar-me’n, es va convertir en una manera de crear, expressar i connectar amb les persones que més estime.',
 s2:'Tot va començar amb un quadre per a decorar ma casa. Sense conéixer prèviament la tècnica, però amb curiositat i moltes ganes d’experimentar, vaig descobrir el hilorama, també conegut com a string art: una tècnica artesanal que transforma fils i claus en dissenys plens de vida.',
@@ -95,6 +95,8 @@ const CARTI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke=
 const card=p=>`<a class="card" href="/producto/${p.id}"><img src="${p.imgs[0]}" alt="${esc(pn(p))}" loading="lazy"><div>${tag(p.cat)}<h3>${esc(pn(p))}</h3><p>${t('from')} ${E(p.price)}</p></div></a>`;
 const slides=()=>P.flatMap(p=>(p.cat=='negocios'?p.imgs:[p.imgs[0]]).filter(i=>!/-[23]\.\w+$/.test(i)).map(i=>`<a class="sl" href="/producto/${p.id}"><img src="${i}" alt="${esc(pn(p))}" loading="lazy"><span>${esc(pn(p))}</span></a>`)).join('');
 function sl(d,id='trk'){const k=document.getElementById(id);k.scrollBy({left:d*k.clientWidth*.8,behavior:'smooth'})}
+/* título de sección: pregunta -> hilo y título centrado debajo; si no lo es -> título sobre el hilo, entre los clavos */
+const ttl=k=>{const s=t(k);return /\?\s*$/.test(s)?`${hilo()}<h2 class="ctr qt">${s}</h2>`:`<div class="hilo on"><i></i><h2>${s}</h2><i></i></div>`};
 const hilo=()=>`<div class="hilo" aria-hidden="true"><i></i><i></i></div>`;
 const ALLI=()=>{const s=new Set(),o=[];P.forEach(p=>p.imgs.forEach(i=>{if(!s.has(i)){s.add(i);o.push([i,p.id])}}));return o};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -105,23 +107,23 @@ window.ht=setInterval(()=>{if(document.hidden)return;const x=nextH(),n=im[1-k],o
 
 /* ---------- inicio ---------- */
 const home=()=>`<section class="hero"><div><p class="script">${t('tag')}</p><h1>${t('hero_t')}</h1><p>${t('hero_s')}</p><a class="btn" href="/colecciones">${t('hero_b')}</a></div><a id="hs" class="hslide" href="/colecciones"><img alt=""><img alt=""></a></section>
-${hilo()}
-<section class="wrap about" id="historia"><img class="logo-big" src="/img/logo.png" alt="Fil i Clau"><div><h2>${t('hist')}</h2><p class="script sub">${t('histsub')}</p>${[1,2,3,4,5].map(n=>`<p>${t('s'+n)}</p>`).join('')}<p><b>${t('s6')}</b></p></div></section>
-${hilo()}
-<section class="wrap whatw"><div class="what"><h2>${t('what')}</h2><p>${t('a0')}</p><p>${t('a0b')}</p></div><img class="octimg" src="/img/leon-3-centrado.webp" alt="Cuadro de hilorama de un león con melena de flecos de lana" loading="lazy"></section>
-${hilo()}
-<section class="wrap esencia"><h2 class="ctr">${t('ess')}</h2><div class="grid4">${[1,2,3,4].map(n=>`<div class="tc"><span class="ico">${ICON['v'+n]}</span><h3>${t('v'+n)}</h3><p>${t('v'+n+'t')}</p></div>`).join('')}</div></section>
-${hilo()}
-<section class="wrap"><h2 class="ctr">${t('how')}</h2><div class="flow">${[1,2,3,4].map(n=>`<div class="tc step"><span class="num">${n}</span><span class="ico">${ICON['h'+n]}</span><h3>${t('h'+n)}</h3><p>${t('h'+n+'t')}</p></div>`).join('')}</div></section>
-${hilo()}
-<section class="wrap"><h2 class="ctr">${t('colsh')}</h2><div class="cbtns">${Object.keys(CATS).map(c=>`<div class="cw" style="--c:${CATS[c].c};--bg:${CATS[c].bg}"><a class="cbtn" href="/colecciones/${c}" style="--m:${CATS[c].m};--i:${CATS[c].i}"><span>${CATS[c][L]}</span><b>›</b></a><img class="cprev" src="${CAT.portadas[c]}" alt="" loading="lazy"><p class="cdesc">${cdesc(c)}</p></div>`).join('')}</div></section>
-${hilo()}
-<section class="wrap"><h2 class="ctr">${t('feat')}</h2><div class="car"><button class="arr" onclick="sl(-1)" aria-label="Anterior">‹</button><div class="track" id="trk">${slides()}</div><button class="arr r" onclick="sl(1)" aria-label="Siguiente">›</button></div></section>`;
+${ttl('hist')}
+<section class="wrap about" id="historia"><img class="logo-big" src="/img/logo.png" alt="Fil i Clau"><div><p class="script sub">${t('histsub')}</p>${[1,2,3,4,5].map(n=>`<p>${t('s'+n)}</p>`).join('')}<p><b>${t('s6')}</b></p></div></section>
+${ttl('what')}
+<section class="wrap whatw"><div class="what"><p>${t('a0')}</p><p>${t('a0b')}</p></div><img class="octimg" src="/img/leon-3-centrado.webp" alt="Cuadro de hilorama de un león con melena de flecos de lana" loading="lazy"></section>
+${ttl('ess')}
+<section class="wrap esencia"><div class="grid4">${[1,2,3,4].map(n=>`<div class="tc"><span class="ico">${ICON['v'+n]}</span><h3>${t('v'+n)}</h3><p>${t('v'+n+'t')}</p></div>`).join('')}</div></section>
+${ttl('how')}
+<section class="wrap"><div class="flow">${[1,2,3,4].map(n=>`<div class="tc step"><span class="num">${n}</span><span class="ico">${ICON['h'+n]}</span><h3>${t('h'+n)}</h3><p>${t('h'+n+'t')}</p></div>`).join('')}</div></section>
+${ttl('colsh')}
+<section class="wrap"><div class="cbtns">${Object.keys(CATS).map(c=>`<div class="cw" style="--c:${CATS[c].c};--bg:${CATS[c].bg}"><a class="cbtn" href="/colecciones/${c}" style="--m:${CATS[c].m};--i:${CATS[c].i}"><span>${CATS[c][L]}</span><b>›</b></a><img class="cprev" src="${CAT.portadas[c]}" alt="" loading="lazy"><p class="cdesc">${cdesc(c)}</p></div>`).join('')}</div></section>
+${ttl('feat')}
+<section class="wrap"><div class="car"><button class="arr" onclick="sl(-1)" aria-label="Anterior">‹</button><div class="track" id="trk">${slides()}</div><button class="arr r" onclick="sl(1)" aria-label="Siguiente">›</button></div></section>`;
 
 /* ---------- colecciones ---------- */
 const hero=c=>{const p=byId(CAT.principal[c]);return `<a class="feat" href="/producto/${p.id}" style="--m:${CATS[c].m};--i:${CATS[c].i}"><img src="${CAT.portadas[c]}" alt="${esc(pn(p))}"><div>${tag(c)}<h2>${esc(pn(p))}</h2>${cdesc(c)?`<p class="cd">${cdesc(c)}</p>`:''}<p>${t('from')} ${E(p.price)}</p>${c=='negocios'?`<p class="small">${t('logon')}</p>`:''}<span class="btn">${t('see')}</span></div></a>`};
 const rest=c=>{if(c=='negocios'){const p=byId(CAT.principal[c]);return `<div class="car"><button class="arr" onclick="sl(-1,'trk2')" aria-label="Anterior">‹</button><div class="track" id="trk2">${p.imgs.filter(i=>!/adriartico/.test(i)).map(i=>`<a class="sl logo" href="/producto/${p.id}"><img src="${i}" alt="${esc(pn(p))}" loading="lazy"></a>`).join('')}</div><button class="arr r" onclick="sl(1,'trk2')" aria-label="Siguiente">›</button></div>`}const rs=P.filter(p=>p.cat==c&&p.id!=CAT.principal[c]),nv=c=='hogar'?rs.filter(p=>p.nav):[],nm=nv.length?rs.filter(p=>!p.nav):rs;return `<div class="grid3">${nm.map(card).join('')}</div>${nv.length?`<section class="navbox"><h2>${t('nav')}</h2><div class="grid3">${nv.map(card).join('')}</div></section>`:''}`};
-const cols=c=>`<section class="wrap"><h1>${t('cols')}</h1><div class="tabs"><a href="/colecciones" class="all ${c?'':'on'}">${t('all')}</a></div><div class="tabs">${Object.keys(CATS).map(k=>`<a href="/colecciones/${k}" class="${c==k?'on':''}" style="--m:${CATS[k].m};--i:${CATS[k].i}">${CATS[k][L]}</a>`).join('')}</div>${CATS[c]?hero(c)+rest(c):`<div class="grid">${P.map(card).join('')}</div>`}</section>`;
+const cols=c=>`<section class="wrap"><h1>${t('cols')}</h1><div class="tabs"><a href="/colecciones" class="all ${c?'':'on'}">${t('all')}</a></div><div class="tabs ct ${CATS[c]?'open':''}" ${CATS[c]?`style="--am:${CATS[c].m}"`:''}>${Object.keys(CATS).map(k=>`<a href="/colecciones/${k}" class="${c==k?'on':''}" style="--m:${CATS[k].m};--i:${CATS[k].i}">${CATS[k][L]}</a>`).join('')}</div>${CATS[c]?hero(c)+rest(c):`<div class="grid">${P.map(card).join('')}</div>`}</section>`;
 
 /* ---------- ficha de producto ---------- */
 const inp=(n,l,ty='text',req=1,extra='')=>`<label>${l}</label><input name="${n}" type="${ty}" ${req?'required':''} ${extra}>`;
@@ -129,8 +131,8 @@ const woodsOf=p=>CAT.maderas.filter(w=>!p.maderas||p.maderas.includes(w.id));
 const woods=p=>`<div class="wd">${woodsOf(p).map((w,i)=>`<label class="w" style="--h:${w.h};--k:${w.k}"><input type="radio" name="madera" value="${w.id}" ${i?'':'checked'}><span>${w[L]}${w.add?' (+'+E(w.add)+')':''}</span></label>`).join('')}</div>`;
 const SWF={Infantil:'Manuscrita',Manuscrita:'Infantil'},fcss=f=>(CAT.fuentes.find(g=>g.es==SWF[f.es])||f).css;
 const fonts=()=>`<div class="fo-g">${CAT.fuentes.map((f,i)=>`<label class="fo" style="--f:${fcss(f)}"><input type="radio" name="fuente" value="${f.id}" ${i?'':'checked'}><span class="fp">Claudia</span><small>${f[L]}</small></label>`).join('')}</div>`;
-const swatches=(g,list,hint)=>`<div class="sg" data-g="${g}"><div class="sw">${list.map(x=>`<button type="button" class="dot" style="--h:${x.h}" data-n="${x.es}" title="${x[L]}" aria-label="${x[L]}" aria-pressed="false" onclick="pick(this)"></button>`).join('')}</div><input type="hidden" name="${g}"><small class="cs" data-h="${hint}">${hint}</small></div>`;
-function pick(b){b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'));const g=b.closest('.sg'),s=[...g.querySelectorAll('.dot.on')];g.querySelector('input').value=s.map(x=>x.dataset.n).join('|');g.querySelector('.cs').textContent=s.length?s.map(x=>x.title).join(', '):g.querySelector('.cs').dataset.h}
+const swatches=(g,list,hint,one)=>`<div class="sg" data-g="${g}" ${one?'data-one="1"':''}><div class="sw">${list.map(x=>`<button type="button" class="dot" style="--h:${x.h}" data-n="${x.es}" title="${x[L]}" aria-label="${x[L]}" aria-pressed="false" onclick="pick(this)"></button>`).join('')}</div><input type="hidden" name="${g}"><small class="cs" data-h="${hint}">${hint}</small></div>`;
+function pick(b){const g=b.closest('.sg');if(g.dataset.one)g.querySelectorAll('.dot.on').forEach(x=>{if(x!==b){x.classList.remove('on');x.setAttribute('aria-pressed','false')}});b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'));const s=[...g.querySelectorAll('.dot.on')];g.querySelector('input').value=s.map(x=>x.dataset.n).join('|');g.querySelector('.cs').textContent=s.length?s.map(x=>x.title).join(', '):g.querySelector('.cs').dataset.h}
 const minDate=()=>{const d=new Date();d.setDate(d.getDate()+cfg().minDias+1);return d.toLocaleDateString('sv-SE')};
 const product=id=>{const p=byId(id);if(!p)return `<section class="wrap"><h1>${t('nf')}</h1><a class="btn" href="/colecciones">${t('cols')}</a></section>`;cur={p};
 const szs=sizesOf(p);
@@ -143,13 +145,14 @@ ${p.flores?`<p class="one"><b>${t('euc')}</b></p><label>${t('flo')}</label>${swa
 ${p.name?`${inp('nombre',t('nm'),'text',1,'maxlength="40" id="nom" autocomplete="off"')}<label>${t('font')}</label>${fonts()}`:''}
 ${p.detalle?`<label>${t('dt')}</label><input name="detalle" required maxlength="80"><small class="hint">${t('dtn')}</small>`:''}
 <label>${t('colors')}</label>${swatches('colores',CAT.colores,t('cpick'))}
+${p.fondo?`<label>${t('fondo')}</label>${swatches('fondo',CAT.colores,t('fondoh'),1)}`:''}
 <label>${t('date')}</label><input name="fecha" type="date" min="${minDate()}"><small class="hint">${t('datemin')}</small>
 ${p.cat=='negocios'?`<p class="note">${t('logon')} <a href="/contacto?asunto=${encodeURIComponent('Logo personalizado')}">${t('logol')}</a></p>`:''}
 <p><small>${t('ps')}</small></p><p><button class="btn" id="sb">${t('add')}</button></p></form></section>`};
 function calc(){if(!$('#sz'))return;const p=cur.p,v=+$('#sz').value,wr=document.querySelector('input[name=madera]:checked');$('#pr').textContent=E(p.price+sizesOf(p)[v].add+wAdd(p,wr&&wr.value)+($('#led')&&$('#led').checked?cfg().led:0))}
 function bindP(){const f=$('#f');if(!f)return;f.oninput=e=>{calc();if(e.target.id=='nom'){const v=e.target.value.trim()||'Claudia';f.querySelectorAll('.fp').forEach(x=>x.textContent=v)}};calc();
 f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f)),split=s=>s?s.split('|'):[];
-CART.push({id:cur.p.id,s:+d.tamano,led:!!d.led,wood:d.madera,nombre:d.nombre||'',detalle:d.detalle||'',font:d.fuente||'',euc:d.euc||'',flores:split(d.flores),colores:split(d.colores),fecha:d.fecha||''});saveCart();go('/carrito')}}
+CART.push({id:cur.p.id,s:+d.tamano,led:!!d.led,wood:d.madera,nombre:d.nombre||'',detalle:d.detalle||'',font:d.fuente||'',euc:d.euc||'',flores:split(d.flores),colores:split(d.colores),fondo:d.fondo||'',fecha:d.fecha||''});saveCart();go('/carrito')}}
 
 /* ---------- carrito ---------- */
 function det(it,lg=L){const p=byId(it.id),s=sizesOf(p)[it.s],w=CAT.maderas.find(x=>x.id==it.wood),f=CAT.fuentes.find(x=>x.id==it.font),o=[];
@@ -158,6 +161,7 @@ if(p.led)o.push([t('ledl',lg),p.led=='inc'?t('inc',lg):it.led?t('yes',lg):t('no'
 if(p.name)o.push([t('nm',lg),it.nombre],[t('font',lg),f?f[lg]:'—']);
 if(p.detalle)o.push([t('dt',lg),it.detalle]);
 if(p.flores)o.push([t('euc',lg),t('yes',lg)],[t('flo',lg).replace(/ \(.*\)/,''),it.flores.length?it.flores.map(x=>nameOf(CAT.flores,x,lg)).join(', '):'—']);
+if(p.fondo)o.push([t('fondo',lg),it.fondo?nameOf(CAT.colores,it.fondo,lg):'—']);
 o.push([t('colors',lg),it.colores.length?it.colores.map(x=>nameOf(CAT.colores,x,lg)).join(', '):'—'],[t('date',lg).replace(/ \(.*\)/,'').replace('¿','').replace('?',''),it.fecha||'—']);return o}
 const cartItem=(it,i)=>{const p=byId(it.id);return `<div class="ci"><img src="${p.imgs[0]}" alt=""><div><h3>${esc(pn(p))}</h3><ul>${det(it).map(([k,v])=>`<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join('')}</ul><button type="button" class="lnk" onclick="rmItem(${i})">${t('rm')}</button></div><b class="cp">${E(unit(it))}</b></div>`};
 function rmItem(i){CART.splice(i,1);saveCart();route()}

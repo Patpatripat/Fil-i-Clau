@@ -179,6 +179,23 @@
     "n": "35x50",
     "add": 20
    }
+  ],
+  "bola": [
+   {
+    "n": "8",
+    "add": 0,
+    "d": 1
+   }
+  ],
+  "estrellaN": [
+   {
+    "n": "15x15",
+    "add": 0
+   },
+   {
+    "n": "30x30",
+    "add": 7
+   }
   ]
  },
  "envio": {
@@ -203,7 +220,9 @@
    "20-30": 5.5,
    "30-40": 6.5,
    "50-60": 8.95,
-   "70-80": 10.95
+   "70-80": 10.95,
+   "15x15": 3.95,
+   "Ø8": 3.95
   },
   "recogida": "Recogida gratuita en Sevilla: 0 €, sin dirección.",
   "nota": "Fila igual o inmediatamente superior de la tabla. Clave = tamaño (Ø = diámetro)."
@@ -543,7 +562,7 @@
    "id": "estrella-led",
    "cat": "infantil",
    "es": "Estrella con luz LED",
-   "va": "Estrella amb llum LED",
+   "va": "Estrela amb llum LED",
    "price": 35,
    "name": 1,
    "led": "opt",
@@ -609,6 +628,21 @@
     "/img/leon-flecos-2.jpg",
     "/img/leon-flecos-3.jpg"
    ]
+  },
+  {
+   "id": "caracol",
+   "cat": "infantil",
+   "es": "Caracol",
+   "va": "Caragol",
+   "price": 47,
+   "name": 1,
+   "imgs": [
+    "/img/caracol-1.jpg",
+    "/img/caracol-2.jpg",
+    "/img/caracol-3.jpg",
+    "/img/caracol-4.jpg"
+   ],
+   "sizes": "leon"
   },
   {
    "id": "corona-home",
@@ -724,7 +758,89 @@
     "/img/arbol-navidad-flecos-3.jpg"
    ],
    "sizes": "tall",
-   "nav": 1
+   "nav": 1,
+   "fondo": 1
+  },
+  {
+   "id": "bolas-navidad-colores",
+   "cat": "hogar",
+   "es": "Bolas de Navidad de colores",
+   "va": "Boles de Nadal de colors",
+   "price": 9,
+   "maderas": [
+    "pino"
+   ],
+   "nav": 1,
+   "imgs": [
+    "/img/bolas-navidad-colores-1.jpg",
+    "/img/bolas-navidad-colores-2.jpg",
+    "/img/bolas-navidad-colores-3.jpg",
+    "/img/bolas-navidad-colores-4.jpg",
+    "/img/bolas-navidad-colores-5.jpg"
+   ],
+   "sizes": "bola"
+  },
+  {
+   "id": "bolas-navidad-pintadas",
+   "cat": "hogar",
+   "es": "Bolas de Navidad pintadas",
+   "va": "Boles de Nadal pintades",
+   "price": 7,
+   "maderas": [
+    "pino"
+   ],
+   "fondo": 1,
+   "nav": 1,
+   "imgs": [
+    "/img/bolas-navidad-pintadas-1.jpg",
+    "/img/bolas-navidad-pintadas-2.jpg",
+    "/img/bolas-navidad-pintadas-3.jpg"
+   ],
+   "sizes": "bola"
+  },
+  {
+   "id": "arbol-navidad-basico",
+   "cat": "hogar",
+   "es": "Árbol de Navidad básico",
+   "va": "Arbre de Nadal bàsic",
+   "price": 34,
+   "led": "opt",
+   "fondo": 1,
+   "nav": 1,
+   "imgs": [
+    "/img/arbol-navidad-basico-1.jpg",
+    "/img/arbol-navidad-basico-2.jpg"
+   ],
+   "sizes": "tall"
+  },
+  {
+   "id": "arbol-navidad-degradado",
+   "cat": "hogar",
+   "es": "Árbol de Navidad flecos degradado",
+   "va": "Arbre de Nadal serrells degradat",
+   "price": 40,
+   "fondo": 1,
+   "nav": 1,
+   "imgs": [
+    "/img/arbol-navidad-degradado-1.jpg",
+    "/img/arbol-navidad-degradado-2.jpg"
+   ],
+   "sizes": "tall"
+  },
+  {
+   "id": "estrella-navidad",
+   "cat": "hogar",
+   "es": "Estrella de Navidad",
+   "va": "Estrela de Nadal",
+   "price": 30,
+   "led": "opt",
+   "nav": 1,
+   "imgs": [
+    "/img/estrella-navidad-1.jpg",
+    "/img/estrella-navidad-2.jpg",
+    "/img/estrella-navidad-3.jpg"
+   ],
+   "sizes": "estrellaN"
   },
   {
    "id": "corona-iniciales",
