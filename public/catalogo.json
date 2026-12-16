@@ -125,17 +125,17 @@
    {
     "n": "30-40",
     "k": "sM",
-    "add": 30
+    "add": 13
    },
    {
     "n": "50-60",
     "k": "sG",
-    "add": 60
+    "add": 38
    },
    {
     "n": "70-80",
     "k": "sXG",
-    "add": 90
+    "add": 63
    }
   ],
   "nd": [
@@ -504,7 +504,7 @@
    "cat": "infantil",
    "es": "Elefante con globos",
    "va": "Elefant amb globus",
-   "price": 48,
+   "price": 39,
    "name": 1,
    "imgs": [
     "/img/elefante-globos-1.jpg",
@@ -513,27 +513,25 @@
     "/img/elefante-globos-4.jpg",
     "/img/elefante-globos-5.jpg"
    ],
-   "sizes": "std"
-  },
+   "sizes": "std", "nameAdd": 9},
   {
    "id": "globo-cordon",
    "cat": "infantil",
    "es": "Globo con cordón",
    "va": "Globus amb corda",
-   "price": 45,
+   "price": 36,
    "name": 1,
    "led": "opt",
    "imgs": [
     "/img/globo-cordon-1.jpg"
    ],
-   "sizes": "std"
-  },
+   "sizes": "std", "nameAdd": 9},
   {
    "id": "cometa",
    "cat": "infantil",
    "es": "Cometa",
    "va": "Catxirulo",
-   "price": 49,
+   "price": 40,
    "name": 1,
    "led": "opt",
    "imgs": [
@@ -542,8 +540,7 @@
     "/img/cometa-3.jpg",
     "/img/cometa-4.jpg"
    ],
-   "sizes": "std"
-  },
+   "sizes": "std", "nameAdd": 9},
   {
    "id": "pluma-nombre",
    "cat": "infantil",
@@ -563,21 +560,20 @@
    "cat": "infantil",
    "es": "Estrella con luz LED",
    "va": "Estrela amb llum LED",
-   "price": 35,
+   "price": 26,
    "name": 1,
    "led": "opt",
    "imgs": [
     "/img/estrella-led-1.jpg",
     "/img/estrella-led-2.jpg"
    ],
-   "sizes": "sq"
-  },
+   "sizes": "sq", "nameAdd": 9},
   {
    "id": "tipi",
    "cat": "infantil",
    "es": "Tipi",
    "va": "Tipi",
-   "price": 52,
+   "price": 43,
    "name": 1,
    "led": "opt",
    "imgs": [
@@ -585,27 +581,25 @@
     "/img/tipi-2.jpg",
     "/img/tipi-3.jpg"
    ],
-   "sizes": "std"
-  },
+   "sizes": "std", "nameAdd": 9},
   {
    "id": "globo-aerostatico",
    "cat": "infantil",
    "es": "Globo aerostático",
    "va": "Globus aerostàtic",
-   "price": 57,
+   "price": 48,
    "name": 1,
    "led": "opt",
    "imgs": [
     "/img/globo-aerostatico-1.jpg"
    ],
-   "sizes": "std"
-  },
+   "sizes": "std", "nameAdd": 9},
   {
    "id": "dino-nil",
    "cat": "infantil",
-   "es": "Dinosaurio + nombre",
-   "va": "Dinosaure + nom",
-   "price": 54,
+   "es": "Dinosaurio",
+   "va": "Dinosaure",
+   "price": 45,
    "name": 1,
    "imgs": [
     "/img/dino-nil-1.jpg",
@@ -613,28 +607,22 @@
     "/img/dino-nil-3.jpg",
     "/img/dino-nil-4.jpg"
    ],
-   "sizes": "std"
-  },
+   "sizes": "std", "nameAdd": 9},
   {
    "id": "leon-flecos",
    "cat": "infantil",
    "es": "León de flecos",
    "va": "Lleó de serrells",
-   "price": 74,
+   "price": 58,
    "name": 1,
    "sizes": "leon",
-   "imgs": [
-    "/img/leon-flecos-1.jpg",
-    "/img/leon-flecos-2.jpg",
-    "/img/leon-flecos-3.jpg"
-   ]
-  },
+   "imgs": ["/img/leon-flecos-1.jpg", "/img/leon-flecos-2.jpg", "/img/leon-3-centrado.webp"], "nameAdd": 16, "tabla": 1},
   {
    "id": "caracol",
    "cat": "infantil",
    "es": "Caracol",
    "va": "Caragol",
-   "price": 47,
+   "price": 38,
    "name": 1,
    "imgs": [
     "/img/caracol-1.jpg",
@@ -642,8 +630,7 @@
     "/img/caracol-3.jpg",
     "/img/caracol-4.jpg"
    ],
-   "sizes": "leon"
-  },
+   "sizes": "leon", "nameAdd": 9},
   {
    "id": "corona-home",
    "cat": "hogar",
@@ -694,20 +681,18 @@
    "imgs": [
     "/img/tejado-cuelgallaves-1.jpg"
    ],
-   "sizes": "std"
-  },
+   "sizes": "std", "nl": "ini3"},
   {
    "id": "iniciales-pareja",
    "cat": "hogar",
-   "es": "Iniciales pareja",
-   "va": "Inicials parella",
+   "es": "Iniciales pareja + dibujo",
+   "va": "Inicials parella + dibuix",
    "price": 42,
    "name": 1,
    "imgs": [
     "/img/iniciales-pareja-1.jpg"
    ],
-   "sizes": "std"
-  },
+   "sizes": "std", "nl": "ini2", "elementos": 1},
   {
    "id": "arbol-negativo",
    "cat": "hogar",
@@ -862,8 +847,7 @@
    "imgs": [
     "/img/corona-iniciales-1.jpg",
     "/img/corona-iniciales-2.jpg"
-   ]
-  },
+   ], "nl": "ini1", "extraAdd": 5},
   {
    "id": "geometrico",
    "cat": "hogar",
@@ -952,7 +936,7 @@
    "cat": "negocios",
    "es": "Logo personalizado",
    "va": "Logo personalitzat",
-   "price": 60,
+   "price": 47,
    "sizes": "logo",
    "imgs": [
     "/img/logo-adriartico-1.jpg",

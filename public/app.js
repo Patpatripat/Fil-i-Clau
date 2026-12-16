@@ -14,7 +14,7 @@ s5:'Hoy, cada creación conserva esa misma esencia: el cariño por lo hecho a ma
 s6:'Porque detrás de cada hilo hay una historia que merece ser contada.',
 ess:'Nuestra esencia',v1:'Artesanía',v1t:'El valor del tiempo y los pequeños detalles.',v2:'Conexión',v2t:'Hilos que unen personas, emociones y recuerdos.',v3:'Singularidad',v3t:'Creaciones únicas, porque cada historia también lo es.',v4:'Alegría',v4t:'Color, creatividad y emoción en cada pieza.',
 size:'Tamaño',sP:'Pequeño',sM:'Mediano',sG:'Grande',sXG:'Muy grande',led:'Añadir luz LED',ledi:'Incluye luz LED',ledl:'Luz LED',wood:'Tipo de madera',design:'Diseño',
-nm:'Nombre que quieres que aparezca',dt:'¿Qué detalle te gustaría que apareciera?',dtn:'Se elegirá un diseño del detalle que sea gráficamente sencillo para garantizar un buen resultado en la técnica de hilorama.',font:'Tipografía',
+nmq:'¿Qué nombre quieres que aparezca?',addn:'Añadir nombre',addt:'Añadir tabla con nombre debajo',ini1:'Iniciales que deben aparecer',ini2:'Iniciales que aparecerán',ini3:'Iniciales que quieres que aparezcan',exq:'¿Quieres añadir fecha u otro elemento?',exl:'¿Qué quieres añadir?',elq:'¿Qué elementos quieres que aparezcan?',elh:'Indica cuántos de cada uno',nm:'Nombre que quieres que aparezca',dt:'¿Qué detalle te gustaría que apareciera?',dtn:'Se elegirá un diseño del detalle que sea gráficamente sencillo para garantizar un buen resultado en la técnica de hilorama.',font:'Tipografía',
 euc:'Eucalipto preservado',flo:'Flores preservadas (elige las que quieras)',colors:'Colores del hilo',date:'¿Para cuándo lo necesitas? (opcional)',datemin:'Mínimo 15 días de elaboración desde el encargo.',
 logon:'¿Tienes ya tu logo? Envíanoslo desde Contacto.',logol:'Enviar mi logo',
 add:'Añadir al carrito',price:'Precio',cpick:'Toca los colores que te gusten',see:'Ver y personalizar',
@@ -38,7 +38,7 @@ s5:'Hui, cada creació conserva eixa mateixa essència: l’afecte pel fet a mà
 s6:'Perquè darrere de cada fil hi ha una història que mereix ser contada.',
 ess:'La nostra essència',v1:'Artesania',v1t:'El valor del temps i els xicotets detalls.',v2:'Connexió',v2t:'Fils que uneixen persones, emocions i records.',v3:'Singularitat',v3t:'Creacions úniques, perquè cada història també ho és.',v4:'Alegria',v4t:'Color, creativitat i emoció en cada peça.',
 size:'Mida',sP:'Xicoteta',sM:'Mitjana',sG:'Gran',sXG:'Molt gran',led:'Afegir llum LED',ledi:'Inclou llum LED',ledl:'Llum LED',wood:'Tipus de fusta',design:'Disseny',
-nm:'Nom que vols que aparega',dt:'Quin detall t’agradaria que isquera?',dtn:'Es triarà un disseny del detall que siga gràficament senzill per a garantir un bon resultat en la tècnica del hilorama.',font:'Tipografia',
+nmq:'Quin nom vols que aparega?',addn:'Afegir nom',addt:'Afegir taula amb nom davall',ini1:'Inicials que han d’aparéixer',ini2:'Inicials que apareixeran',ini3:'Inicials que vols que aparguen',exq:'Vols afegir una data o un altre element?',exl:'Què vols afegir?',elq:'Quins elements vols que aparguen?',elh:'Indica quants de cadascun',nm:'Nom que vols que aparega',dt:'Quin detall t’agradaria que isquera?',dtn:'Es triarà un disseny del detall que siga gràficament senzill per a garantir un bon resultat en la tècnica del hilorama.',font:'Tipografia',
 euc:'Eucaliptus preservat',flo:'Flors preservades (tria les que vulgues)',colors:'Colors del fil',date:'Per a quan el necessites? (opcional)',datemin:'Mínim 15 dies d’elaboració des de l’encàrrec.',
 logon:'Ja tens el teu logo? Envia’ns-el des de Contacte.',logol:'Enviar el meu logo',
 add:'Afegir al carret',price:'Preu',cpick:'Toca els colors que t’agraden',see:'Veure i personalitzar',
@@ -71,7 +71,7 @@ const sizesOf=p=>CAT.tamanos[p.sizes],cfg=()=>CAT.config;
 const slabel=(s,lg=L)=>s.n?(s.k?t(s.k,lg)+' · ':'')+(s.d?'Ø':'')+s.n+' cm':t(s.k,lg);
 const skey=s=>(s.d?'Ø':'')+(s.n||s.k);
 const wAdd=(p,id)=>{const w=CAT.maderas.find(x=>x.id==id);return w&&(!p.maderas||p.maderas.includes(w.id))?(w.add||0):0};
-const unit=it=>{const p=byId(it.id);return p.price+sizesOf(p)[it.s].add+wAdd(p,it.wood)+(it.led&&p.led=='opt'?cfg().led:0)};
+const unit=it=>{const p=byId(it.id);return p.price+sizesOf(p)[it.s].add+wAdd(p,it.wood)+(it.led&&p.led=='opt'?cfg().led:0)+(it.nombre?.trim()?p.nameAdd||0:0)+(it.extra?p.extraAdd||0:0)};
 const shipOf=it=>{const p=byId(it.id),v=CAT.envio.por_tamano[skey(sizesOf(p)[it.s])];return typeof v=='number'?v:cfg().envioBase};
 let PICK=false;
 const sumCart=()=>CART.reduce((a,i)=>a+unit(i),0),shipCart=()=>PICK||!CART.length?0:CART.reduce((a,i)=>Math.max(a,shipOf(i)),0)+(CART.length>1?(cfg().envioExtra||0):0);
@@ -100,6 +100,8 @@ const QSVG='<svg viewBox="0 0 50 100" aria-hidden="true"><path d="M8 30C8 9 42 7
 const ttl=k=>{const s=t(k);if(!/\?\s*$/.test(s))return `<div class="hilo on"><i></i><h2>${s}</h2><i></i></div>`;
 const op=/^¿/.test(s),body=s.replace(/^¿/,'').replace(/\?\s*$/,'');
 return `<div class="qhead"><h2 aria-label="${esc(s)}"><span class="qs ${op?'qo':'qp'}" aria-hidden="true">${op?QSVG:''}<i></i></span>${body}<span class="qs qc" aria-hidden="true">${QSVG}<i></i></span></h2></div>`};
+/* guirnalda de luces con los colores de la marca */
+const luces=()=>{const C=['#0AAA8B','#E39A25','#5835A5','#B41549'];let s='';for(let i=0;i<12;i++){const u=(i%4+.5)/4,x=Math.floor(i/4)*200+u*200,y=8+56*u*(1-u),k=C[i%4];s+=`<g transform="translate(${x} ${y})"><circle cy="17" r="13" fill="${k}" opacity=".18"/><rect x="-3.5" width="7" height="8" rx="1.5" fill="#3E3E3D"/><path d="M0 7C9 10 9 24 0 27C-9 24-9 10 0 7Z" fill="${k}"/></g>`}return `<svg class="luces" viewBox="0 0 600 54" aria-hidden="true"><path d="M0 8Q100 36 200 8Q300 36 400 8Q500 36 600 8" fill="none" stroke="#3E3E3D" stroke-width="1.5"/>${s}</svg>`};
 const hilo=()=>`<div class="hilo" aria-hidden="true"><i></i><i></i></div>`;
 const ALLI=()=>{const s=new Set(),o=[];P.forEach(p=>p.imgs.forEach(i=>{if(!s.has(i)){s.add(i);o.push([i,p.id])}}));return o};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -125,7 +127,7 @@ ${ttl('feat')}
 
 /* ---------- colecciones ---------- */
 const hero=c=>{const p=byId(CAT.principal[c]);return `<a class="feat" href="/producto/${p.id}" style="--m:${CATS[c].m};--i:${CATS[c].i}"><img src="${CAT.portadas[c]}" alt="${esc(pn(p))}"><div>${tag(c)}<h2>${esc(pn(p))}</h2>${cdesc(c)?`<p class="cd">${cdesc(c)}</p>`:''}<p>${t('from')} ${E(p.price)}</p>${c=='negocios'?`<p class="small">${t('logon')}</p>`:''}<span class="btn">${t('see')}</span></div></a>`};
-const rest=c=>{if(c=='negocios'){const p=byId(CAT.principal[c]);return `<div class="car"><button class="arr" onclick="sl(-1,'trk2')" aria-label="Anterior">‹</button><div class="track" id="trk2">${p.imgs.filter(i=>!/adriartico/.test(i)).map(i=>`<a class="sl logo" href="/producto/${p.id}"><img src="${i}" alt="${esc(pn(p))}" loading="lazy"></a>`).join('')}</div><button class="arr r" onclick="sl(1,'trk2')" aria-label="Siguiente">›</button></div>`}const rs=P.filter(p=>p.cat==c&&p.id!=CAT.principal[c]),nv=c=='hogar'?rs.filter(p=>p.nav):[],nm=nv.length?rs.filter(p=>!p.nav):rs;return `<div class="grid3">${nm.map(card).join('')}</div>${nv.length?`<section class="navbox"><h2>${t('nav')}</h2><div class="grid3">${nv.map(card).join('')}</div></section>`:''}`};
+const rest=c=>{if(c=='negocios'){const p=byId(CAT.principal[c]);return `<div class="car"><button class="arr" onclick="sl(-1,'trk2')" aria-label="Anterior">‹</button><div class="track" id="trk2">${p.imgs.filter(i=>!/adriartico/.test(i)).map(i=>`<a class="sl logo" href="/producto/${p.id}"><img src="${i}" alt="${esc(pn(p))}" loading="lazy"></a>`).join('')}</div><button class="arr r" onclick="sl(1,'trk2')" aria-label="Siguiente">›</button></div>`}const rs=P.filter(p=>p.cat==c&&p.id!=CAT.principal[c]),nv=c=='hogar'?rs.filter(p=>p.nav):[],nm=nv.length?rs.filter(p=>!p.nav):rs;return `<div class="grid3">${nm.map(card).join('')}</div>${nv.length?`<section class="navbox">${luces()}<div class="hilo on"><i></i><h2>${t('nav')}</h2><i></i></div><div class="grid3">${nv.map(card).join('')}</div></section>`:''}`};
 const cols=c=>`<section class="wrap ch"><h1>${t('cols')}</h1></section><div class="tabs ct open" style="--am:${CATS[c]?CATS[c].m:'var(--ca)'}"><i class="nail l"></i><a href="/colecciones" class="all ${c?'':'on'}" style="--m:var(--ca);--i:#fff">${t('all')}</a>${Object.keys(CATS).map(k=>`<a href="/colecciones/${k}" class="${c==k?'on':''}" style="--m:${CATS[k].m};--i:${CATS[k].i}">${CATS[k][L]}</a>`).join('')}<i class="nail r"></i></div><section class="wrap cc">${CATS[c]?hero(c)+rest(c):`<div class="grid">${P.map(card).join('')}</div>`}</section>`;
 
 /* ---------- ficha de producto ---------- */
@@ -138,6 +140,12 @@ const fonts=()=>`<div class="fo-g">${CAT.fuentes.map((f,i)=>`<label class="fo" s
 const swatches=(g,list,hint,one)=>`<div class="sg" data-g="${g}" ${one?'data-one="1"':''}><div class="sw">${list.map(x=>`<button type="button" class="dot" style="--h:${x.h}" data-n="${x.es}" title="${x[L]}" aria-label="${x[L]}" aria-pressed="false" onclick="pick(this)"></button>`).join('')}</div><input type="hidden" name="${g}"><small class="cs" data-h="${hint}">${hint}</small></div>`;
 function pick(b){const g=b.closest('.sg');if(g.dataset.one)g.querySelectorAll('.dot.on').forEach(x=>{if(x!==b){x.classList.remove('on');x.setAttribute('aria-pressed','false')}});b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'));const s=[...g.querySelectorAll('.dot.on')];g.querySelector('input').value=s.map(x=>x.dataset.n).join('|');g.querySelector('.cs').textContent=s.length?s.map(x=>x.title).join(', '):g.querySelector('.cs').dataset.h}
 const minDate=()=>{const d=new Date();d.setDate(d.getDate()+cfg().minDias+1);return d.toLocaleDateString('sv-SE')};
+const ELEM=[['perro','🐶','Perro','Gos'],['gato','🐱','Gato','Gat'],['hombre','👨','Hombre','Home'],['mujer','👩','Mujer','Dona'],['ninos','🧒','Niños','Xiquets']];
+const elems=()=>`<label>${t('elq')}</label><div class="elems">${ELEM.map(([id,ic,es,v])=>`<label><span aria-hidden="true">${ic}</span>${L=='va'?v:es}<input type="number" name="el_${id}" min="0" max="20" inputmode="numeric" placeholder="0"></label>`).join('')}</div><small class="hint">${t('elh')}</small>`;
+const elTxt=(o,lg)=>Object.entries(o||{}).map(([k,n])=>{const e=ELEM.find(x=>x[0]==k);return e?`${e[lg=='va'?3:2]} × ${n}`:''}).filter(Boolean).join(', ');
+/* bloque opcional: casilla que muestra y activa sus campos */
+const opt=(label,add,body)=>`<label class="chk"><input type="checkbox" class="opt" onchange="const b=this.parentNode.nextElementSibling;b.hidden=b.disabled=!this.checked;calc()"> ${label} (+${E(add)})</label><fieldset class="optbox" hidden disabled>${body}</fieldset>`;
+const nameBox=p=>{const f=`${inp('nombre',t(p.nameAdd?'nmq':p.nl||'nm'),'text',1,'maxlength="40" id="nom" autocomplete="off"')}<label>${t('font')}</label>${fonts()}`;return p.nameAdd?opt(t(p.tabla?'addt':'addn'),p.nameAdd,f):f};
 const product=id=>{const p=byId(id);if(!p)return `<section class="wrap"><h1>${t('nf')}</h1><a class="btn" href="/colecciones">${t('cols')}</a></section>`;cur={p};
 const szs=sizesOf(p);
 return `<section class="wrap prod"><div><div class="bigbox"><img id="big" src="${p.imgs[0]}" alt="${esc(pn(p))}"></div>${p.imgs.length>1?`<div class="thumbs">${p.imgs.map(i=>`<img src="${i}" alt="" onclick="document.getElementById('big').src='${i}'">`).join('')}</div>`:''}</div>
@@ -147,24 +155,28 @@ return `<section class="wrap prod"><div><div class="bigbox"><img id="big" src="$
 ${p.disenos?`<label>${t('design')}</label>${designs(p)}`:''}
 ${p.led=='opt'?`<label class="chk"><input type="checkbox" name="led" id="led"> ${t('led')} (+${E(cfg().led)})</label>`:''}${p.led=='inc'?`<p>${t('ledi')}</p>`:''}
 ${p.flores?`<p class="one"><b>${t('euc')}</b></p><label>${t('flo')}</label>${swatches('flores',CAT.flores,t('cpick'))}`:''}
-${p.name?`${inp('nombre',t('nm'),'text',1,'maxlength="40" id="nom" autocomplete="off"')}<label>${t('font')}</label>${fonts()}`:''}
+${p.name?nameBox(p):''}
+${p.extraAdd?opt(t('exq'),p.extraAdd,inp('extra',t('exl'),'text',1,'maxlength="80"')):''}
+${p.elementos?elems():''}
 ${p.detalle?`<label>${t('dt')}</label><input name="detalle" required maxlength="80"><small class="hint">${t('dtn')}</small>`:''}
 <label>${t('colors')}</label>${swatches('colores',CAT.colores,t('cpick'))}
 ${p.fondo?`<label>${t('fondo')}</label>${swatches('fondo',CAT.colores,t('fondoh'),1)}`:''}
 <label>${t('date')}</label><input name="fecha" type="date" min="${minDate()}"><small class="hint">${t('datemin')}</small>
 ${p.cat=='negocios'?`<p class="note">${t('logon')} <a href="/contacto?asunto=${encodeURIComponent('Logo personalizado')}">${t('logol')}</a></p>`:''}
 <p><small>${t('ps')}</small></p><p><button class="btn" id="sb">${t('add')}</button></p></form></section>`};
-function calc(){if(!$('#sz'))return;const p=cur.p,v=+$('#sz').value,wr=document.querySelector('input[name=madera]:checked');$('#pr').textContent=E(p.price+sizesOf(p)[v].add+wAdd(p,wr&&wr.value)+($('#led')&&$('#led').checked?cfg().led:0))}
+function calc(){if(!$('#sz'))return;const p=cur.p,v=+$('#sz').value,wr=document.querySelector('input[name=madera]:checked');$('#pr').textContent=E(p.price+sizesOf(p)[v].add+wAdd(p,wr&&wr.value)+($('#led')&&$('#led').checked?cfg().led:0)+($('#nom')&&!$('#nom').matches(':disabled')?p.nameAdd||0:0)+($('[name=extra]')&&!$('[name=extra]').matches(':disabled')?p.extraAdd:0))}
 function bindP(){const f=$('#f');if(!f)return;f.oninput=e=>{calc();if(e.target.id=='nom'){const v=e.target.value.trim()||'Claudia';f.querySelectorAll('.fp').forEach(x=>x.textContent=v)}};calc();
 f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f)),split=s=>s?s.split('|'):[];
-CART.push({id:cur.p.id,s:+d.tamano,led:!!d.led,wood:d.madera,diseno:d.diseno||'',nombre:d.nombre||'',detalle:d.detalle||'',font:d.fuente||'',euc:d.euc||'',flores:split(d.flores),colores:split(d.colores),fondo:d.fondo||'',fecha:d.fecha||''});saveCart();go('/carrito')}}
+CART.push({id:cur.p.id,s:+d.tamano,led:!!d.led,wood:d.madera,diseno:d.diseno||'',nombre:d.nombre||'',detalle:d.detalle||'',font:d.fuente||'',euc:d.euc||'',flores:split(d.flores),colores:split(d.colores),fondo:d.fondo||'',extra:(d.extra||'').trim(),elem:Object.fromEntries(Object.entries(d).filter(([k,v])=>k.startsWith('el_')&&+v>0).map(([k,v])=>[k.slice(3),+v])),fecha:d.fecha||''});saveCart();go('/carrito')}}
 
 /* ---------- carrito ---------- */
 function det(it,lg=L){const p=byId(it.id),s=sizesOf(p)[it.s],w=CAT.maderas.find(x=>x.id==it.wood),f=CAT.fuentes.find(x=>x.id==it.font),o=[];
 o.push([t('size',lg),slabel(s,lg)],[t('wood',lg),w?w[lg]+(wAdd(p,w.id)?' (+'+E(wAdd(p,w.id))+')':''):'—']);
 if(p.disenos){const dd=p.disenos.find(x=>x.id==it.diseno);o.push([t('design',lg),dd?dd[lg]:'—'])}
 if(p.led)o.push([t('ledl',lg),p.led=='inc'?t('inc',lg):it.led?t('yes',lg):t('no',lg)]);
-if(p.name)o.push([t('nm',lg),it.nombre],[t('font',lg),f?f[lg]:'—']);
+if(p.name){const k=p.nameAdd?'nmq':p.nl||'nm',q=t(k,lg).replace(/[¿?]/g,'');if(p.nameAdd&&!it.nombre?.trim())o.push([t(p.tabla?'addt':'addn',lg),t('no',lg)]);else o.push([q,it.nombre+(p.nameAdd?' (+'+E(p.nameAdd)+')':'')],[t('font',lg),f?f[lg]:'—'])}
+if(p.extraAdd)o.push([t('exq',lg).replace(/[¿?]/g,''),it.extra?it.extra+' (+'+E(p.extraAdd)+')':t('no',lg)]);
+if(p.elementos)o.push([t('elq',lg).replace(/[¿?]/g,''),elTxt(it.elem,lg)||'—']);
 if(p.detalle)o.push([t('dt',lg),it.detalle]);
 if(p.flores)o.push([t('euc',lg),t('yes',lg)],[t('flo',lg).replace(/ \(.*\)/,''),it.flores.length?it.flores.map(x=>nameOf(CAT.flores,x,lg)).join(', '):'—']);
 if(p.fondo)o.push([t('fondo',lg),it.fondo?nameOf(CAT.colores,it.fondo,lg):'—']);
