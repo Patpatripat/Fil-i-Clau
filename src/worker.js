@@ -65,7 +65,7 @@ async function checkout(req,env,u){
 // ---------- SEO ----------
 const COLDESC={infantil:'Cuadros de hilorama infantiles con nombre: animales, globos, cometas y más, hechos a mano y personalizados.',hogar:'Cuadros de hilorama para el hogar: coronas, mapamundi, cuelgallaves y cuelgafotos hechos a mano.',tradicion:'Cuadros de hilorama de tradición andaluza: Virgen del Rocío, Esperanza de Triana y Macarena.',negocios:'Logos de empresa en hilorama (string art): un cuadro único y artesanal con el logo de tu marca.'};
 function meta(path,origin){
-  const seg=path.replace(/^\/+|\/+$/g,'').split('/');let title='Fil i Clau · Arte en hilo y madera',desc='Cuadros de hilorama (string art) hechos a mano y personalizados: infantil, hogar, tradición y logos para empresas.',ld=null,status=200,img=null;
+  const seg=path.replace(/^\/+|\/+$/g,'').split('/');let title='Fil i Clau · Arte en hilo y madera',desc='Cuadros de hilorama (string art) hechos a mano y personalizados: infantil, hogar, tradición y logos para empresas.',ld=null,status=200,img=origin+'/img/og-logo.png';
   if(seg[0]==='producto'){
     const p=CAT.productos.find(x=>x.id===seg[1]);
     if(!p)status=404;else{
@@ -80,12 +80,12 @@ function meta(path,origin){
   else if(seg[0]==='contacto')title='Contacto | Fil i Clau';
   else if(seg[0]==='faq'){title='Preguntas frecuentes sobre cuadros de hilorama | Fil i Clau';desc='Personalización, pedidos, pagos, envíos y cuidados de tus cuadros de hilorama (string art) de Fil i Clau.';ld={'@context':'https://schema.org','@type':'FAQPage',mainEntity:FAQ.secciones.flatMap(s=>s.items).map(q=>({'@type':'Question',name:q.q.es,acceptedAnswer:{'@type':'Answer',text:q.a.es.join(' ').replace(/\*\*/g,'')}}))};}
   const url=origin+path.replace(/\/+$/,'');
-  const tags=`<link rel="canonical" href="${X(url||origin+'/')}"><meta property="og:type" content="${seg[0]==='producto'?'product':'website'}"><meta property="og:site_name" content="Fil i Clau"><meta property="og:title" content="${X(title)}"><meta property="og:description" content="${X(desc)}"><meta property="og:url" content="${X(url||origin+'/')}">${img?`<meta property="og:image" content="${X(img)}">`:''}<meta name="twitter:card" content="summary_large_image">${ld?`<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>`:''}${status===404||seg[0]==='carrito'||seg[0]==='gracias'?'<meta name="robots" content="noindex">':''}`;
+  const tags=`<link rel="canonical" href="${X(url||origin+'/')}"><meta property="og:type" content="${seg[0]==='producto'?'product':'website'}"><meta property="og:site_name" content="Fil i Clau"><meta property="og:title" content="${X(title)}"><meta property="og:description" content="${X(desc)}"><meta property="og:url" content="${X(url||origin+'/')}"><meta property="og:image" content="${X(img)}">${img.endsWith('/img/og-logo.png')?'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">':''}<meta name="twitter:card" content="summary_large_image">${ld?`<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>`:''}${status===404||seg[0]==='carrito'||seg[0]==='gracias'?'<meta name="robots" content="noindex">':''}`;
   return{title,desc,tags,status};
 }
 function render(html,path,origin){
   const m=meta(path,origin);
-  html=html.replace(/<title>[^<]*<\/title>/,`<title>${X(m.title)}</title>`).replace(/<meta name="description" content="[^"]*">/,`<meta name="description" content="${X(m.desc)}">`).replace('<!--SEO-->',m.tags);
+  html=html.replace(/<title>[^<]*<\/title>/,`<title>${X(m.title)}</title>`).replace(/<meta name="description" content="[^"]*">/,`<meta name="description" content="${X(m.desc)}">`).replace(/<!--SEO-->[\s\S]*?<!--\/SEO-->/,()=>m.tags);
   return{html,status:m.status};
 }
 function sitemap(origin){
