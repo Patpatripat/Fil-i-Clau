@@ -2,6 +2,7 @@
  "config": {
   "led": 8.5,
   "minDias": 15,
+  "bloqueoHasta": "2027-01-20",
   "envioBase": 3.95,
   "cpExcluidos": [
    "07",

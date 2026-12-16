@@ -12,7 +12,7 @@ s3:'Elegí Fil i Clau porque significa «hilo y clavo» en valenciano. Un nombre
 ess:'Nuestra esencia',v1:'Artesanía',v1t:'El valor del tiempo y los pequeños detalles.',v2:'Conexión',v2t:'Hilos que unen personas, emociones y recuerdos.',v3:'Singularidad',v3t:'Creaciones únicas, porque cada historia también lo es.',v4:'Alegría',v4t:'Color, creatividad y emoción en cada pieza.',
 size:'Tamaño',sP:'Pequeño',sM:'Mediano',sG:'Grande',sXG:'Muy grande',led:'Añadir luz LED',ledi:'Incluye luz LED',ledl:'Luz LED',wood:'Tipo de madera',design:'Diseño',
 nmq:'¿Qué nombre quieres que aparezca?',addn:'Añadir nombre',addt:'Añadir tabla con nombre debajo',ini1:'Iniciales que deben aparecer',ini2:'Iniciales que aparecerán',ini3:'Iniciales que quieres que aparezcan',exq:'¿Quieres añadir fecha u otro elemento?',exl:'¿Qué quieres añadir?',elq:'¿Qué elementos quieres que aparezcan?',elh:'Indica cuántos de cada uno',nm:'Nombre que quieres que aparezca',dt:'¿Qué detalle te gustaría que apareciera?',dtn:'Se elegirá un diseño del detalle que sea gráficamente sencillo para garantizar un buen resultado en la técnica de hilorama.',font:'Tipografía',
-euc:'Eucalipto preservado',flo:'Flores preservadas (elige las que quieras)',colors:'Colores del hilo',date:'¿Para cuándo lo necesitas? (opcional)',datemin:'Mínimo 15 días de elaboración desde el encargo.',
+euc:'Eucalipto preservado',flo:'Flores preservadas (elige las que quieras)',colors:'Colores del hilo',date:'¿Para cuándo lo necesitas? (opcional)',datemin:'Mínimo 15 días de elaboración desde el encargo.',blk:'Por vacaciones de Navidad, no entregamos pedidos hasta el',
 logon:'¿Tienes ya tu logo? Envíanoslo desde Contacto.',logol:'Enviar mi logo',
 add:'Añadir al carrito',price:'Precio',cpick:'Toca los colores que te gusten',see:'Ver y personalizar',
 cempty:'Tu carrito está vacío.',keep:'Seguir comprando',rm:'Quitar',sub:'Subtotal',ship:'Envío (España peninsular)',total:'Total',
@@ -33,7 +33,7 @@ s3:'Vaig triar Fil i Clau perquè vol dir «hilo y clavo» en valencià. Un nom 
 ess:'La nostra essència',v1:'Artesania',v1t:'El valor del temps i els xicotets detalls.',v2:'Connexió',v2t:'Fils que uneixen persones, emocions i records.',v3:'Singularitat',v3t:'Creacions úniques, perquè cada història també ho és.',v4:'Alegria',v4t:'Color, creativitat i emoció en cada peça.',
 size:'Mida',sP:'Xicoteta',sM:'Mitjana',sG:'Gran',sXG:'Molt gran',led:'Afegir llum LED',ledi:'Inclou llum LED',ledl:'Llum LED',wood:'Tipus de fusta',design:'Disseny',
 nmq:'Quin nom vols que aparega?',addn:'Afegir nom',addt:'Afegir taula amb nom davall',ini1:'Inicials que han d’aparéixer',ini2:'Inicials que apareixeran',ini3:'Inicials que vols que aparguen',exq:'Vols afegir una data o un altre element?',exl:'Què vols afegir?',elq:'Quins elements vols que aparguen?',elh:'Indica quants de cadascun',nm:'Nom que vols que aparega',dt:'Quin detall t’agradaria que isquera?',dtn:'Es triarà un disseny del detall que siga gràficament senzill per a garantir un bon resultat en la tècnica del hilorama.',font:'Tipografia',
-euc:'Eucaliptus preservat',flo:'Flors preservades (tria les que vulgues)',colors:'Colors del fil',date:'Per a quan el necessites? (opcional)',datemin:'Mínim 15 dies d’elaboració des de l’encàrrec.',
+euc:'Eucaliptus preservat',flo:'Flors preservades (tria les que vulgues)',colors:'Colors del fil',date:'Per a quan el necessites? (opcional)',datemin:'Mínim 15 dies d’elaboració des de l’encàrrec.',blk:'Per vacances de Nadal, no lliurem comandes fins al',
 logon:'Ja tens el teu logo? Envia’ns-el des de Contacte.',logol:'Enviar el meu logo',
 add:'Afegir al carret',price:'Preu',cpick:'Toca els colors que t’agraden',see:'Veure i personalitzar',
 cempty:'El teu carret està buit.',keep:'Continuar comprant',rm:'Llevar',sub:'Subtotal',ship:'Enviament (Espanya peninsular)',total:'Total',
@@ -135,7 +135,8 @@ const fcss=f=>f.css;
 const fonts=()=>`<div class="fo-g">${CAT.fuentes.map((f,i)=>`<label class="fo" style="--f:${fcss(f)}"><input type="radio" name="fuente" value="${f.id}" ${i?'':'checked'}><span class="fp">Claudia</span><small>${f[L]}</small></label>`).join('')}</div>`;
 const swatches=(g,list,hint,one)=>`<div class="sg" data-g="${g}" ${one?'data-one="1"':''}><div class="sw">${list.map(x=>`<button type="button" class="dot" style="--h:${x.h}" data-n="${x.es}" title="${x[L]}" aria-label="${x[L]}" aria-pressed="false" onclick="pick(this)"></button>`).join('')}</div><input type="hidden" name="${g}"><small class="cs" data-h="${hint}">${hint}</small></div>`;
 function pick(b){const g=b.closest('.sg');if(g.dataset.one)g.querySelectorAll('.dot.on').forEach(x=>{if(x!==b){x.classList.remove('on');x.setAttribute('aria-pressed','false')}});b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'));const s=[...g.querySelectorAll('.dot.on')];g.querySelector('input').value=s.map(x=>x.dataset.n).join('|');g.querySelector('.cs').textContent=s.length?s.map(x=>x.title).join(', '):g.querySelector('.cs').dataset.h}
-const minDate=()=>{const d=new Date();d.setDate(d.getDate()+cfg().minDias+1);return d.toLocaleDateString('sv-SE')};
+const minDate=()=>{const d=new Date();d.setDate(d.getDate()+cfg().minDias+1);const m=d.toLocaleDateString('sv-SE'),b=cfg().bloqueoHasta;return b&&b>m?b:m};
+const blkTxt=()=>{const b=cfg().bloqueoHasta;if(!b||b<=new Date().toLocaleDateString('sv-SE'))return '';return ' <b>'+t('blk')+' '+new Date(b+'T12:00:00').toLocaleDateString(L=='es'?'es-ES':'ca-ES',{day:'numeric',month:'long'})+'.</b>'};
 const ELEM=[['perro','🐶','Perro','Gos'],['gato','🐱','Gato','Gat'],['hombre','👨','Hombre','Home'],['mujer','👩','Mujer','Dona'],['ninos','🧒','Niños','Xiquets']];
 const elems=()=>`<label>${t('elq')}</label><div class="elems">${ELEM.map(([id,ic,es,v])=>`<label><span aria-hidden="true">${ic}</span>${L=='va'?v:es}<input type="number" name="el_${id}" min="0" max="20" inputmode="numeric" placeholder="0"></label>`).join('')}</div><small class="hint">${t('elh')}</small>`;
 const elTxt=(o,lg)=>Object.entries(o||{}).map(([k,n])=>{const e=ELEM.find(x=>x[0]==k);return e?`${e[lg=='va'?3:2]} × ${n}`:''}).filter(Boolean).join(', ');
@@ -157,7 +158,7 @@ ${p.elementos?elems():''}
 ${p.detalle?`<label>${t('dt')}</label><input name="detalle" required maxlength="80"><small class="hint">${t('dtn')}</small>`:''}
 <label>${t('colors')}</label>${swatches('colores',CAT.colores,t('cpick'))}
 ${p.fondo?`<label>${t('fondo')}</label>${swatches('fondo',CAT.colores,t('fondoh'),1)}`:''}
-<label>${t('date')}</label><input name="fecha" type="date" min="${minDate()}"><small class="hint">${t('datemin')}</small>
+<label>${t('date')}</label><input name="fecha" type="date" min="${minDate()}"><small class="hint">${t('datemin')}${blkTxt()}</small>
 ${p.cat=='negocios'?`<p class="note">${t('logon')} <a href="/contacto?asunto=${encodeURIComponent('Logo personalizado')}">${t('logol')}</a></p>`:''}
 <p><small>${t('ps')}</small></p><p><button class="btn" id="sb">${t('add')}</button></p></form></section>`};
 function calc(){if(!$('#sz'))return;const p=cur.p,v=+$('#sz').value,wr=document.querySelector('input[name=madera]:checked');$('#pr').textContent=E(p.price+sizesOf(p)[v].add+wAdd(p,wr&&wr.value)+($('#led')&&$('#led').checked?cfg().led:0)+($('#nom')&&!$('#nom').matches(':disabled')?p.nameAdd||0:0)+($('[name=extra]')&&!$('[name=extra]').matches(':disabled')?p.extraAdd:0))}
