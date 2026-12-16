@@ -111,7 +111,7 @@ input,select,textarea{width:100%;font:inherit;padding:10px;border:1px solid #cfc
 .cartl{position:relative;display:inline-flex;align-items:center}.cartl svg{display:block}.cartl .cnt{position:absolute;top:-9px;right:-11px}
 .about{grid-template-columns:.6fr 2fr;gap:32px}.about .logo-big{max-width:200px}
 .whatw{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:center}.whatw .what{max-width:none;text-align:left}
-.octimg{width:100%;max-width:320px;aspect-ratio:1;object-fit:cover;margin:auto;clip-path:polygon(50% 0,85.35% 14.65%,100% 50%,85.35% 85.35%,50% 100%,14.65% 85.35%,0 50%,14.65% 14.65%)}
+.octimg{width:100%;max-width:240px;aspect-ratio:1;object-fit:cover;margin:auto;clip-path:polygon(50% 0,85.35% 14.65%,100% 50%,85.35% 85.35%,50% 100%,14.65% 85.35%,0 50%,14.65% 14.65%)}
 #foot .flogo{display:block;margin:18px auto 0;width:130px;height:130px}
 .feat::before{background:repeating-linear-gradient(45deg,var(--m) 0 5px,transparent 5px 17px)}
 .feat{padding:16px 20px;gap:28px}.feat img{max-height:340px}.feat>div{align-self:center}
@@ -222,8 +222,8 @@ h2.qt{margin:34px auto 0}
 .nail.l{left:8px}.nail.r{right:8px}
 .wrap.ch{padding-bottom:6px}.tabs.ct+.wrap{padding-top:0}
 .about{display:flow-root}.about>div{display:block}
-.about .logo-big{float:left;width:clamp(120px,18vw,220px);max-width:none;margin:4px 32px 14px 0}
-@media(max-width:760px){.about .logo-big{width:112px;margin:2px 16px 8px 0}}
+.about .logo-big{float:left;width:clamp(150px,22vw,270px);max-width:none;margin:4px 32px 14px 0}
+@media(max-width:760px){.about .logo-big{width:138px;margin:2px 16px 8px 0}}
 
 /* ---- v11: colecciones del inicio en móvil: tarjeta en tono suave y botón blanco, como en ordenador ---- */
 @media(max-width:900px){
@@ -246,3 +246,4 @@ h2.qt{margin:34px auto 0}
 .navbox .hilo.on{width:100%;margin:6px auto 22px}
 .navbox .hilo.on::before{background:var(--oc)}
 .navbox .hilo.on h2{background:#fff}
+@media(max-width:760px){.octimg{max-width:200px}}
