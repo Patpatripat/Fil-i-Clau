@@ -194,7 +194,7 @@
    },
    {
     "n": "30x30",
-    "add": 7
+    "add": 9
    }
   ]
  },
@@ -821,7 +821,7 @@
    "cat": "hogar",
    "es": "Estrella de Navidad",
    "va": "Estrela de Nadal",
-   "price": 30,
+   "price": 28,
    "led": "opt",
    "nav": 1,
    "imgs": [

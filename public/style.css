@@ -93,7 +93,7 @@ input,select,textarea{width:100%;font:inherit;padding:10px;border:1px solid #cfc
 .grid4{grid-template-columns:repeat(2,1fr)}
 .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;margin-top:20px}
 .step{position:relative;text-align:center;padding-top:30px}.step .ico{margin:0 auto 4px}
-.step .num{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;background:var(--ca);color:#fff;display:grid;place-items:center;font:400 1rem 'Josefin Sans',sans-serif}
+.step .num{z-index:2;position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;background:var(--ca);color:#fff;display:grid;place-items:center;font:400 1rem 'Josefin Sans',sans-serif}
 .step:not(:last-child)::after{content:"";position:absolute;top:50%;right:-34px;width:34px;height:var(--hilo);background:#52AB93;margin-top:calc(var(--hilo)/-2)}
 .step:not(:last-child)::before{content:"";position:absolute;top:50%;right:-40px;width:var(--clavo);height:var(--clavo);border-radius:50%;background:var(--ca);margin-top:calc(var(--clavo)/-2);z-index:1}
 .cbtns{display:grid;gap:14px;max-width:360px;margin:20px auto 0}.cw{position:relative}.cw .cbtn{width:88%}.cw:hover .cbtn,.cw:focus-within .cbtn{width:100%}
@@ -240,7 +240,9 @@ h2.qt{margin:34px auto 0}
 .elems span{font-size:1.7rem}
 .elems input{width:100%;max-width:56px;text-align:center;padding:6px 2px}
 /* Especial Navidad: hilo ocre y luces */
-.luces{display:block;width:100%;max-width:760px;margin:0 auto}
+.luces{display:block;width:calc(100% + 8px);margin:-28px -4px 0;overflow:visible}
+.luces.lm{display:none}
+@media(max-width:760px){.luces{width:calc(100% - 12px);margin:-22px 6px 0}.luces.ld{display:none}.luces.lm{display:block}}
 .navbox .hilo.on{width:100%;margin:6px auto 22px}
 .navbox .hilo.on::before{background:var(--oc)}
 .navbox .hilo.on h2{background:#fff}
