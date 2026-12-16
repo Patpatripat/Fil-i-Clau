@@ -224,3 +224,10 @@ h2.qt{margin:34px auto 0}
 .about{display:flow-root}.about>div{display:block}
 .about .logo-big{float:left;width:clamp(120px,18vw,220px);max-width:none;margin:4px 32px 14px 0}
 @media(max-width:760px){.about .logo-big{width:112px;margin:2px 16px 8px 0}}
+
+/* ---- v11: colecciones del inicio en móvil: tarjeta en tono suave y botón blanco, como en ordenador ---- */
+@media(max-width:900px){
+.cw{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:12px 0}
+.cw .cbtn{background:#fff;color:var(--c);width:92%;margin-inline:auto}
+.cw:hover .cbtn,.cw:focus-within .cbtn{width:100%}
+}
