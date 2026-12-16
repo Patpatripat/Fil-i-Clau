@@ -247,3 +247,9 @@ h2.qt{margin:34px auto 0}
 .navbox .hilo.on::before{background:var(--oc)}
 .navbox .hilo.on h2{background:#fff}
 @media(max-width:760px){.octimg{max-width:200px}}
+
+/* ---- v12: historia en móvil: logo centrado, debajo la frase y después el texto ---- */
+@media(max-width:760px){
+.about .logo-big{float:none;display:block;width:150px;margin:4px auto 14px}
+.about .script.sub{text-align:center;margin:0 0 14px}
+}
