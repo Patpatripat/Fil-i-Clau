@@ -108,7 +108,7 @@ window.ht=setInterval(()=>{if(document.hidden)return;const x=nextH(),n=ph[1-k],o
 /* ---------- inicio ---------- */
 const home=()=>`<section class="hero"><div><p class="script">${t('tag')}</p><h1>${t('hero_t')}</h1><p>${t('hero_s')}</p><a class="btn" href="/colecciones">${t('hero_b')}</a></div><a id="hs" class="hslide" href="/colecciones"><span class="ph"><img alt=""></span><span class="ph"><img alt=""></span></a></section>
 ${ttl('hist')}
-<section class="wrap about" id="historia"><img class="logo-big" src="/img/logo.png" alt="Fil i Clau"><div><p class="script sub">${t('histsub')}</p>${[1,2,3].map(n=>`<p>${t('s'+n)}</p>`).join('')}<p class="abtn"><a class="cbtn" href="/colecciones" style="--m:var(--tq);--i:#fff"><span>${t('hero_b')}</span><b>›</b></a></p></div></section>
+<section class="wrap about" id="historia"><img class="logo-big" src="/img/logo.png" alt="Fil i Clau"><div><p class="script sub">${t('histsub')}</p>${[1,2,3].map(n=>`<p>${t('s'+n)}</p>`).join('')}</div></section>
 ${ttl('what')}
 <section class="wrap whatw"><div class="what"><p>${t('a0')}</p><p>${t('a0b')}</p></div><img class="octimg" src="/img/leon-3-centrado.webp" alt="Cuadro de hilorama de un león con melena de flecos de lana" loading="lazy"></section>
 ${ttl('ess')}

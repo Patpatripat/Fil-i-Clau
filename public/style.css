@@ -6,6 +6,7 @@
 @font-face{font-family:'Josefin Sans';src:url(/fonts/josefinsans-Regular.woff) format('woff');font-weight:400;font-display:swap}
 @font-face{font-family:'Josefin Sans';src:url(/fonts/josefinsans-SemiBold.woff) format('woff');font-weight:600;font-display:swap}
 @font-face{font-family:'Style Script';src:url(/fonts/stylescript.woff) format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:'Dancing Script';src:url(/fonts/dancingscript.woff) format('woff');font-weight:400 500;font-display:swap}
 
 :root{--cr:#FDF7F0;--tq:#52AB93;--tqd:#52AB93;--oc:#E39A25;--vi:#5835A5;--fr:#B41549;--ca:#3E3E3D;--hilo:2px;--clavo:8px;--bd:#E3D9CC}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cr);color:var(--ca);font:17px/1.6 'DM Sans',Arial,sans-serif}
@@ -256,12 +257,12 @@ h2.qt{margin:34px auto 0}
 @media(max-width:760px){
 .about .logo-big{float:none;display:block;width:150px;margin:4px auto 14px}
 .about .script.sub{text-align:center;margin:0 0 14px}
-.about p:not(.script){font-size:1.06rem;line-height:1.5;margin:0 0 .9em}
+.about p:not(.script){font-size:1.06rem;margin:0 0 .9em}
+body{line-height:1.5}
 .hilo.on{margin-top:34px}
 }
 
-/* ---- v13: botón «Ver colecciones» al final de la historia (mismo estilo que los de colecciones) ---- */
-.abtn{margin:22px 0 0}
-.abtn .cbtn{width:min(100%,300px);margin:0;gap:18px}
-.abtn .cbtn:hover,.abtn .cbtn:focus-visible{width:min(100%,320px)}
-@media(max-width:760px){.abtn{clear:both;margin:20px 0 0}.abtn .cbtn{width:84%;max-width:340px;margin:0 auto}.abtn .cbtn:hover,.abtn .cbtn:focus-visible{width:92%;max-width:360px}}
+/* ---- v13: historia justificada; letra de los botones de colecciones del inicio más pequeña ---- */
+.about p:not(.script){text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.cw .cbtn{font-size:1.2rem}.cw .cbtn b{font-size:1.4rem}
+@media(min-width:901px){.cw .cbtn{font-size:1.2rem}}

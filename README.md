@@ -29,4 +29,4 @@ La web usa direcciones como `/producto/cometa` y `/colecciones/hogar`. Los enlac
 Todas las tipografías de la web tienen licencia SIL OFL (uso comercial permitido, también en los cuadros): Alkalami, Sacramento, Style Script, DM Sans, Josefin Sans y Dancing Script.
 Opciones de nombre: Elegante = Josefin Sans, Manuscrita = Style Script, Infantil = Sacramento, Clásica = Alkalami.
 
-Pendiente: Josefin Sans, Dancing Script y Style Script se cargan todavía desde Google Fonts (`index.html`). Para alojarlas en la web: descárgalas de fonts.google.com (Download family), conviértelas a .woff2, ponlas en `public/fonts/` junto con su licencia OFL, añade su `@font-face` en `style.css` y borra el `<link>` a fonts.googleapis.com de `index.html`.
+Todas las tipografías están alojadas en `public/fonts/` (ya no se carga nada de Google Fonts).
