@@ -177,14 +177,13 @@ h2.qt{margin:34px auto 0}
 @media(max-width:760px){.feat{grid-template-columns:1fr;gap:20px}.feat>img{max-width:300px}.feat::before{width:110px;height:110px}}
 
 /* v6: la colección abierta se expande como título y se une a las demás con un hilo (grosor del logo, color de la colección) */
-.tabs.ct.open{position:relative;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:6px;padding:10px 16px;max-width:760px;margin:0 0 28px;
-background:radial-gradient(circle,var(--am) 0 calc(var(--clavo)/2),transparent calc(var(--clavo)/2 + .5px)) left center/var(--clavo) var(--clavo) no-repeat,radial-gradient(circle,var(--am) 0 calc(var(--clavo)/2),transparent calc(var(--clavo)/2 + .5px)) right center/var(--clavo) var(--clavo) no-repeat}
-.tabs.ct.open::before{content:"";position:absolute;left:6px;right:6px;top:50%;height:var(--hilo);margin-top:calc(var(--hilo)/-2);background:var(--am);border-radius:2px;z-index:0}
+.tabs.ct.open{position:relative;align-items:center;justify-content:space-evenly;flex-wrap:nowrap;gap:6px;padding:10px 40px;max-width:none;margin:0 0 28px}
+.tabs.ct.open::before{content:"";position:absolute;left:12px;right:12px;top:50%;height:var(--hilo);margin-top:calc(var(--hilo)/-2);background:var(--am);border-radius:2px;z-index:0}
 .tabs.ct.open a{position:relative;z-index:1}
 .tabs.ct.open a:not(.on){background:var(--cr)}
 .tabs.ct.open a:not(.on):hover{background:color-mix(in srgb,var(--m) 14%,var(--cr))}
 .tabs.ct.open a.on{padding:6px 34px}
-@media(max-width:760px){.tabs.ct.open{padding:10px 14px;gap:3px}.tabs.ct.open a{font-size:.74rem;padding:5px 6px}.tabs.ct.open a.on{padding:5px 11px}.tabs.ct.open a:hover{padding-left:11px;padding-right:11px}.tabs.ct.open a.on:hover{padding-left:11px;padding-right:11px}}
+@media(max-width:760px){.tabs.ct.open{padding:10px 22px;gap:3px}.tabs.ct.open a{font-size:.74rem;padding:5px 6px}.tabs.ct.open a.on{padding:5px 11px}.tabs.ct.open a:hover{padding-left:11px;padding-right:11px}.tabs.ct.open a.on:hover{padding-left:11px;padding-right:11px}}
 
 /* v8: un solo turquesa (el del logo); colecciones sin negrita al elegirlas; títulos-pregunta con hilo a distinto nivel */
 .tabs a.on,.tabs.ct.open a.on{font-weight:400}
@@ -217,3 +216,11 @@ background:radial-gradient(circle,var(--am) 0 calc(var(--clavo)/2),transparent c
 .qs.qc i{top:90%}.qs.qc::before{left:50%;top:90%}
 .qs.qo{vertical-align:-.22em}.qs.qo svg{transform:rotate(180deg)}.qs.qo i{top:10%}.qs.qo::before{right:50%;top:10%}
 .qs.qp{width:.1em;vertical-align:baseline}.qs.qp i{top:50%}.qs.qp::before{right:50%;top:50%}
+
+/* ---- v10: hilo de lado a lado con clavos redondos; historia con el logo flotando ---- */
+.nail{position:absolute;top:50%;width:var(--clavo);height:var(--clavo);margin-top:calc(var(--clavo)/-2);border-radius:50%;background:var(--am);z-index:1}
+.nail.l{left:8px}.nail.r{right:8px}
+.wrap.ch{padding-bottom:6px}.tabs.ct+.wrap{padding-top:0}
+.about{display:flow-root}.about>div{display:block}
+.about .logo-big{float:left;width:clamp(120px,18vw,220px);max-width:none;margin:4px 32px 14px 0}
+@media(max-width:760px){.about .logo-big{width:112px;margin:2px 16px 8px 0}}

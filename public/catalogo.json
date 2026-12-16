@@ -893,6 +893,7 @@
    "va": "Icona Mare de Déu del Rocío",
    "price": 40,
    "imgs": [
+    "/img/icono-rocio-fondo.jpg",
     "/img/icono-rocio-1.jpg"
    ],
    "sizes": "std"
@@ -915,6 +916,8 @@
    "va": "Esperança de Triana",
    "price": 52,
    "imgs": [
+    "/img/esperanza-triana-fondo.jpg",
+    "/img/esperanza-triana-liso.jpg",
     "/img/esperanza-triana-1.jpg"
    ],
    "sizes": "std"
@@ -926,7 +929,21 @@
    "va": "Macarena",
    "price": 52,
    "imgs": [
+    "/img/macarena-fondo.jpg",
+    "/img/macarena-liso.jpg",
     "/img/macarena-1.jpg"
+   ],
+   "sizes": "std"
+  },
+  {
+   "id": "desamparados",
+   "cat": "tradicion",
+   "es": "Virgen de los Desamparados",
+   "va": "Mare de Déu dels Desemparats",
+   "price": 52,
+   "imgs": [
+    "/img/desamparados-fondo.jpg",
+    "/img/desamparados-liso.jpg"
    ],
    "sizes": "std"
   },
